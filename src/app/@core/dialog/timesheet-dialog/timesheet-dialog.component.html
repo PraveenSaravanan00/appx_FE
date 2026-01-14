@@ -1,0 +1,40 @@
+<div class="newWidth">
+    <div class="d-flex justify-content-center">
+        <div class="h1">
+            Monthly Time Sheet
+        </div>
+    </div>
+    <div class="d-flex justify-content-center gap-5">
+        <div>
+            <label for="fileInput" class="form-label">Select File:</label>
+
+            <input type="file" (change)="onFileSelected($event)" #fileInput />
+        </div>
+        <div>
+            <label for="yearInput" class="form-label">Year:</label>
+
+            <input type="number" [(ngModel)]="selectedYear" placeholder="Year" min="1900" max="2100" />
+        </div>
+        <div>
+            <label for="monthSelect" class="form-label">Month:</label>
+
+            <select [(ngModel)]="selectedMonth">
+                <option *ngFor="let month of months" [value]="month.value">{{ month.name }}</option>
+            </select>
+        </div>
+    </div>
+    <div class=" d-flex justify-content-center buttonUpload">
+        <button (click)="onUploadFile()">Upload File</button>
+    </div>
+    <div mat-dialog-content class="container d-flex justify-content-start">
+            <div class="file-list">
+                <div class="file-card" *ngFor="let file of files" (click)="onDownloadFile(file.tid)">
+                    <mat-icon class="iconBeh">event_note</mat-icon>
+                    <h3 class="fileName">{{ file.file_name | stringSlicePipe }}</h3>
+                </div>
+        </div>
+    </div>
+</div>
+<div mat-dialog-actions class="dialogButton d-flex justify-content-center newWidth1">
+    <button mat-raised-button class="buttonYes" (click)="yes()">Okay</button>
+</div>

@@ -1,0 +1,8 @@
+<mat-form-field class="yearPicker">
+    <mat-label>{{yearLabel}} Month & Year</mat-label>
+    <input matInput [matDatepicker]="dp" [formControl]="year">
+    <mat-datepicker-toggle matIconSuffix [for]="dp"></mat-datepicker-toggle>
+    <mat-datepicker class="customYearPicker" #dp startView="multi-year" (monthSelected)="yearMethod($event, dp)"
+        panelClass="example-month-picker">
+    </mat-datepicker>
+</mat-form-field>

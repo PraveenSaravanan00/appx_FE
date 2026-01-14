@@ -1,0 +1,28 @@
+<div class="aboutDetails width">
+    <h1 class="h1">Skills</h1>
+    <form class="example-full-width">
+        <mat-form-field class="example-chip-list newWidth">
+            <mat-label></mat-label>
+            <mat-chip-grid #chipGrid aria-label="skill selection">
+                <div *ngFor="let skill of skills;"><mat-chip-row (removed)="remove(skill)">
+                        {{skill}}
+                        <button matChipRemove [attr.aria-label]="'remove ' + skill">
+                            <mat-icon>cancel</mat-icon>
+                        </button>
+                    </mat-chip-row></div>
+            </mat-chip-grid>
+            <input placeholder="New Skill..." #skillInput [formControl]="skillCtrl" [matChipInputFor]="chipGrid"
+                [matAutocomplete]="auto" [matChipInputSeparatorKeyCodes]="separatorKeysCodes"
+                (matChipInputTokenEnd)="add($event)" />
+            <mat-autocomplete #auto="matAutocomplete" (optionSelected)="selected($event)">
+                <div *ngFor="let skill of filteredSkills | async;">
+                    <mat-option [value]="skill">{{skill}}</mat-option>
+                </div>
+            </mat-autocomplete>
+        </mat-form-field>
+    </form>
+    <div mat-dialog-actions class="dialogButton">
+        <button mat-raised-button color="" class="buttonYes" (click)="skillSubmit()">Submit</button>
+        <button mat-raised-button cdkFocusInitial class="buttonNo" (click)="cancel()">Cancel</button>
+    </div>
+</div>

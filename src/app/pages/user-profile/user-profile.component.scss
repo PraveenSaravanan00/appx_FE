@@ -1,0 +1,371 @@
+.labelText {
+    font-size: large;
+    display: flex;
+    align-items: center;
+}
+
+// .btnSize{
+//     width: 85% !important;
+// }
+
+::ng-deep .emailButton::placeholder {
+    color:  var(--text-color); /* Replace with your desired color */
+    opacity: 1;  /* Optional: ensures the color applies correctly in some browsers */
+  }
+
+  ::ng-deep .emailButton{
+    color:  var(--text-color) !important; /* Replace with your desired color */
+
+  }
+
+.clr {
+    color: var(--text-color);
+
+}
+
+.passwordIcon {
+    color: var(--text-color);
+}
+
+.themeHead {
+    font-weight: bold;
+    color: #088b89;
+}
+
+.textTheme {
+    color: var(--text-color) !important;
+}
+
+:host ::ng-deep .mat-mdc-tab-labels {
+    background-color: var(--center-navbar-color) !important;
+
+    border-bottom: 2px solid #d3d3d3 !important;
+}
+
+.mat-mdc-tab-group,
+.mat-mdc-tab-nav-bar {
+    --mdc-tab-indicator-active-indicator-color: #088b89;
+    --mat-tab-header-disabled-ripple-color: var(--text-color);
+    --mat-tab-header-pagination-icon-color: var(--text-color);
+    --mat-tab-header-inactive-label-text-color: var(--text-color);
+    // --mat-tab-header-disabled-ripple-color: rgba(0, 0, 0, 0.38);
+    // --mat-tab-header-pagination-icon-color: #000;
+    // --mat-tab-header-inactive-label-text-color: rgba(0, 0, 0, 0.6);
+    --mat-tab-header-active-label-text-color: #088b89;
+    --mat-tab-header-active-ripple-color: #088b89;
+    --mat-tab-header-inactive-ripple-color: #088b89;
+    --mat-tab-header-inactive-focus-label-text-color: var(--text-color);
+    --mat-tab-header-inactive-hover-label-text-color: var(--text-color);
+    // --mat-tab-header-inactive-focus-label-text-color: rgba(0, 0, 0, 0.6);
+    // --mat-tab-header-inactive-hover-label-text-color: rgba(0, 0, 0, 0.6);
+    --mat-tab-header-active-focus-label-text-color: #088b89;
+    --mat-tab-header-active-hover-label-text-color: #088b89;
+    --mat-tab-header-active-focus-indicator-color: #088b89;
+    --mat-tab-header-active-hover-indicator-color: #088b89;
+}
+
+::-webkit-scrollbar {
+    width: 0px;
+}
+
+.pointer {
+    cursor: pointer;
+}
+
+.profileMain {
+    column-gap: 30px;
+    margin-bottom: 20px;
+    margin-top: 30px;
+}
+
+.profileLeft {
+    min-width: 400px;
+}
+
+.name {
+    font-size: xx-large;
+    font-weight: bold;
+    padding: 40px 20px 40px 20px;
+    justify-content: center;
+
+}
+
+.profilePhoto {
+    padding: 40px 20px 0px 20px;
+    justify-content: center;
+}
+
+.card {
+    border: 1px solid #d3d3d3;
+    border-radius: 10px;
+    background-color: var(--new_card-color) !important;
+
+}
+
+.rightCard {
+    background-color: var(--new_card-color) !important;
+
+    border: 1px solid #d3d3d3;
+    border-radius: 10px;
+    margin-bottom: 30px
+}
+
+.borderBootom {
+    border-bottom: 1px solid #d3d3d3;
+}
+
+.mat-mdc-tab-group[_ngcontent-ng-c2543043296],
+.mat-mdc-tab-nav-bar[_ngcontent-ng-c2543043296] {}
+
+
+.pro {
+    padding: 5px 15px;
+    background-color: #0083ff;
+    border-radius: 100px;
+    color: white;
+    font-weight: 400;
+    line-height: 1.5;
+    height: 40px;
+}
+
+.profileContent {
+
+    justify-content: space-between;
+    padding-top: 15px;
+    padding-bottom: 15px;
+    padding-left: 10px;
+    padding-right: 10px;
+    border-bottom: 1px solid #cacaca;
+}
+
+.emailBox {
+    display: flex;
+    justify-content: space-between;
+    padding-top: 20px;
+    padding-bottom: 20px;
+    padding-left: 10px;
+    padding-right: 10px;
+    margin-left: 10px;
+    margin-right: 10px;
+}
+
+.phoneBox {
+    justify-content: space-between;
+    padding-top: 15px;
+    padding-bottom: 15px;
+    padding-left: 10px;
+    padding-right: 10px;
+    margin-left: 10px;
+    margin-right: 10px;
+}
+
+.personalText {
+    display: flex;
+    -webkit-box-pack: justify;
+    -webkit-justify-content: space-between;
+    justify-content: space-between;
+    padding: 0 0 5px 15px;
+    -webkit-align-items: center;
+    -webkit-box-align: center;
+    -ms-flex-align: center;
+    align-items: center;
+    border-bottom: 1px solid #cacaca;
+}
+
+
+.personalContainer {
+    padding-top: 10px;
+    padding-bottom: 10px;
+    padding-left: 25px;
+    padding-right: 10px;
+
+}
+
+.personalDetailsText {
+    font-size: 19px;
+    font-weight: 700;
+    padding-bottom: 10px;
+    padding-top: 20px;
+}
+
+.fullNameDiv {
+    padding-top: 10px;
+    padding-bottom: 10px;
+}
+
+.fullNameText {
+    min-width: 150px;
+    display: flex;
+    justify-content: space-between;
+}
+
+.fullNameData {
+    padding-left: 30px;
+}
+
+.educationLeft {
+    padding-right: 40px;
+    padding-top: 10px;
+    padding-bottom: 10px;
+    width: 25%;
+}
+
+.educationRight {
+    padding-left: 40px;
+    padding-top: 10px;
+    padding-bottom: 10px;
+    width: 25%;
+    display: flex;
+    justify-content: end;
+}
+
+.educationCenter {
+    padding-left: 40px;
+    padding-top: 10px;
+    padding-bottom: 10px;
+    width: 50%;
+}
+
+.educationMain {
+    padding-top: 10px;
+    padding-bottom: 10px;
+    padding-left: 15px;
+    padding-right: 15px;
+}
+
+.Themecolor {
+    color: #088b89 !important;
+}
+
+:host ::ng-deep .mat-mdc-tab-header {
+    background-color: white; // for header
+    position: sticky;
+    top: 65px;
+    z-index: 2;
+}
+
+.leftCard {
+    background-color: var(--new_card-color) !important;
+
+    position: fixed;
+    min-width: 400px;
+    border: 1px solid #d3d3d3;
+    border-radius: 10px;
+}
+
+.profileRight {
+    position: fixed;
+    overflow-y: scroll;
+    max-height: calc(100vh - 145px);
+    padding-right: 20px;
+    padding-bottom: 20px;
+    width: -webkit-fill-available;
+}
+
+.imageBase {
+    width: 190px;
+    height: 190px;
+    border-radius: 50%;
+    background-color: #d3d3d3; // need to be change grey
+}
+
+.profilePicture {
+    width: 160px;
+    height: 160px;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-right: 30%;
+}
+
+.imageSet {
+    margin-top: 8%;
+    margin-left: 8%;
+}
+
+.alignRight {
+    position: absolute;
+    margin-left: 39%;
+}
+
+.cameraIcon {
+    font-size: 25px;
+    width: 25px;
+    height: 25px;
+}
+
+.example-full-width {
+    display: flex;
+    justify-content: start;
+    flex-wrap: wrap;
+    padding: 20px;
+}
+
+.skillCard {
+    display: flex;
+    flex-wrap: wrap !important;
+}
+
+.skillFont {
+    font-size: small;
+}
+
+.mat-mdc-card-header {
+    padding: 10px !important;
+}
+
+.deleteColor {
+    color: #ff0000a3;
+}
+
+.infoColor {
+    color: #000000b0;
+}
+
+.iconSize {
+    font-size: large;
+    display: flex;
+    align-items: center;
+}
+
+.emailButton {
+    border: none !important;
+    outline: none !important;
+    border-bottom: 1px solid rgba(167, 167, 167, 255) !important;
+    // border-radius: 3px !important;
+    box-shadow: none !important;
+    // padding: 0 !important;
+    width: 94%;
+    background-color: var(--card-color) !important;
+}
+
+.buttonColor {
+    color: white;
+    background-color: rgba(8, 139, 137, 255) !important;
+    box-shadow: none !important;
+}
+
+.keyboardArrow {
+    transform: scale(1.5);
+}
+
+.textColor {
+    color: rgba(8, 139, 137, 255) !important;
+
+}
+
+.cofirmPasswordDiv {
+    width: 500px;
+}
+
+.marginTop {
+    margin-top: 10%;
+}
+
+.svgColor1 {
+    height: 20px !important;
+    width: 20px !important;
+    border-radius: 50% !important;
+
+}

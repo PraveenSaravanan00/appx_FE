@@ -1,0 +1,56 @@
+.h1 {
+    text-align: center;
+    font-weight: bold;
+    padding-top: 20px;
+    color: #1c89ac;
+    font-size: xx-large;
+}
+
+.dialogButton {
+    display: flex;
+    justify-content: center;
+    column-gap: 2px;
+    padding-bottom: 20px;
+}
+
+.colGap {
+    column-gap: 30px;
+}
+
+.buttonYes {
+    background-color: #1c89ac !important;
+    color: white !important;
+}
+
+.buttonNo {
+    background-color: #eb4955 !important;
+    color: white !important;
+}
+
+.aboutDetails {
+    min-width: 500px;
+    padding: 20px;
+    background-color: var(--dialog-bg-color_1) !important;
+    // margin: 0.12%;
+    border: 0.1px solid white !important;
+}
+
+::ng-deep .mdc-text-field--filled:not(.mdc-text-field--disabled) {
+    background-color: var(--card-color)  !important;
+}
+
+::ng-deep .cdk-overlay-pane:not(.mat-mdc-autocomplete-panel-above) div.mat-mdc-autocomplete-panel {
+    background-color:var(--card-color)  !important ;
+}
+
+.example-full-width {
+    width: 500px;
+}
+
+.width {
+    width: 587px;
+}
+
+.newWidth {
+    width: 545px;
+}

@@ -1,0 +1,66 @@
+<div class="headerForSoftware">
+  <div class="head">
+    <h1 class="holidayHead">Software Policies</h1>
+</div>
+<div class="d-flex justify-content-center buttonsDiv">
+    <button mat-flat-button [ngClass]="whiteStatus? 'listBtn' : 'listBtnNone'"
+        (click)="whiteListCall()">Whitelisted</button>
+
+        <button mat-flat-button [ngClass]="!whiteStatus? 'listBtn' : 'listBtnNone'"
+        (click)="blackListCall()">Blacklisted</button>
+</div>
+</div>
+
+<div class="px-5 pt-3 outerWidth"  *ngIf="whiteStatus">
+    <div class="tableSize">
+        <mat-table [dataSource]="dataSource" class="mat-elevation-z8">
+    <!-- Position Column -->
+    <ng-container matColumnDef="id">
+      <mat-header-cell *matHeaderCellDef> <b>  #</b> </mat-header-cell>
+      <mat-cell *matCellDef="let element;let i=index"> {{i+1}} </mat-cell>
+    </ng-container>
+  
+    <!-- Name Column -->
+    <ng-container matColumnDef="software">
+      <mat-header-cell *matHeaderCellDef> <b>Software Name</b>  </mat-header-cell>
+      <mat-cell *matCellDef="let element"> {{element.software}} </mat-cell>
+    </ng-container>
+  
+  
+  
+
+  
+    <mat-header-row *matHeaderRowDef="displayedColumns"></mat-header-row>
+    <mat-row *matRowDef="let row; columns: displayedColumns;"></mat-row>
+  </mat-table>
+    </div>
+    
+</div>
+
+
+<div class="px-5 pt-3 outerWidth" *ngIf="blackStatus">
+
+    <div class="tableSize">
+  <mat-table [dataSource]="dataSourceBlack" class="mat-elevation-z8">
+    <!-- Position Column -->
+    <ng-container matColumnDef="id">
+      <mat-header-cell *matHeaderCellDef> <b>  #</b> </mat-header-cell>
+      <mat-cell *matCellDef="let element"> {{element.id}} </mat-cell>
+    </ng-container>
+  
+    <!-- Name Column -->
+    <ng-container matColumnDef="software">
+      <mat-header-cell *matHeaderCellDef> <b>Software Name</b>  </mat-header-cell>
+      <mat-cell *matCellDef="let element"> {{element.software}} </mat-cell>
+    </ng-container>
+  
+  
+  
+
+  
+    <mat-header-row *matHeaderRowDef="displayedColumns"></mat-header-row>
+    <mat-row *matRowDef="let row; columns: displayedColumns;"></mat-row>
+  </mat-table>
+    </div>
+  
+</div>

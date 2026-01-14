@@ -1,0 +1,51 @@
+<div class="containers">
+    <div>
+        <form [formGroup]="startQuizz" class="questionContainer">
+            <div>
+                <div class="buttonContainer">
+                    <div class="title">Quiz Application</div>
+                </div>
+                <div class="buttonContainer">
+                    <div class="textFont">Choose one from the categories below and see how many correct answers you can get out of 10 questions</div>
+                </div>
+                <div class="mx-5">
+                    <div class="d-flex justify-content-between">
+                        <mat-icon class="iconSize pointer" >history</mat-icon>
+                        <mat-icon class="iconSize pointer" (click)="addQuizQuestion()">add</mat-icon>
+                    </div>
+                </div>
+                
+                <div  class="images"  *ngIf="lanaguageFlag"   >
+                    <div  *ngFor="let language of imageLanguages" (click)="LanguageImage(language.language)" class="pointer">
+                        <img  value="language.language" src="{{language.image}}" alt="" class="languageImage">
+                    </div>
+                </div>
+                <div class="images" *ngIf="levelFlag"  [ngClass]="levelFlag ? 'images' : ' images2'"  >
+                    <div *ngFor="let level of imageLevels" (click)="LevelImage(level.levelName)" class="pointer">
+                        <img src="{{level.levelImage}}" alt="" class="languageImage" >
+                    </div>
+                </div>
+                <div class="questionsContainer" *ngIf="NoOfQuestionsFlag">
+                    <mat-form-field class="buttonWidth">
+                        <mat-label>No. of Questions</mat-label>
+                        <mat-select formControlName="No_of_Questions">
+                            <mat-option [value]="No_of_Question" *ngFor="let No_of_Question of No_of_Questions">{{No_of_Question}}</mat-option>
+                        </mat-select>
+                        <mat-error *ngIf="startQuizz.get('No_of_Questions')?.hasError('required')">Choose the No of Questions</mat-error>
+                    </mat-form-field>
+                </div>
+                <div class="buttonContainer" *ngIf="initialButton">
+                    <button mat-raised-button  class="startButtonWidth"  (click)="startDetails()">start</button>
+                </div>
+            </div>
+        </form>
+        <footer class="footer" >
+            <div class="waves">
+                <div class="wave" id="wave1"></div>
+                <div class="wave" id="wave2"></div>
+                <div class="wave" id="wave3"></div>
+                <div class="wave" id="wave4"></div>
+            </div>
+        </footer>
+    </div>
+</div>

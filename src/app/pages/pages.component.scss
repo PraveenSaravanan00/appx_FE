@@ -1,0 +1,220 @@
+.shadowProperty {
+    box-shadow: rgba(0, 0, 0, 0.35) 0px 5px 15px;
+    border-radius: 5px;
+    width: 210px;
+    margin-left: 10px;
+}
+
+.tabClr{
+    color:  var(--text-color) !important;
+}
+
+.tabBgColor{
+    background-color: var(--text-color) !important;
+}
+
+.iconBehaviour {
+    background-color: #088b89;
+    color: white;
+}
+
+.beforeIconBehaviour {
+    background-color: white;
+}
+
+.menuButton {
+    color: #088b89;
+}
+
+.logo {
+    width: 180px;
+    height: 100%;
+    background-color: var(--sidenav-color) !important;
+    border-radius: 50%;
+}
+
+.logo1 {
+    width: 180px;
+    height: 100%;
+}
+
+.accountLogo {
+    width: 32px;
+    border-radius: 30px;
+    margin-right: 10px;
+    color: #088b89;
+    align-items: center;
+}
+
+.headerLogos {
+    right: 0;
+    position: fixed;
+}
+
+.menuHeader {
+    // background-color: var(--sidenav-color)!important;
+
+    margin-top: 35px;
+}
+
+.example-spacer {
+    flex: 1 1 auto;
+    width: 200px;
+}
+
+.iconSize {
+    font-size: 25px;
+    width: 40px !important;
+    height: 40px !important;
+    text-align: center;
+    border-radius: 5px;
+    padding: 8px
+}
+
+.contentHead {
+    margin-top: 25px;
+}
+
+.sidebar {
+    background-color: var(--sidenav-color)!important;
+
+    position: fixed;
+    left: 0;
+    top: 0;
+    height: 100vh;
+    transition: 0.3s;
+    width: 65px;
+    z-index: 4;
+
+    overflow: hidden !important;
+
+    &.expanded {
+        width: 240px;
+
+        .header {
+            h1 {
+                margin-left: 0px;
+            }
+        }
+
+        .contentHead {
+            margin-bottom: 20px;
+
+            .content {
+
+                .link {
+                    .content {
+                                                        // background: #38444D !important;
+
+                        .title {
+                            max-width: 100px;
+                            font-weight: 400;
+                            font-size: 1.0714285714285714rem;
+                            color: black;
+
+                        }
+
+                        .icon {
+                            margin-right: 3px;
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    color: #6d6e7e;
+
+    .header {
+        align-items: center;
+        justify-content: center;
+        padding: 10px;
+        height: 60px;
+        background-color: var(--sidenav-color)!important;
+
+        // background: #f5f5f5;
+    }
+
+    .content {
+        .link {
+            .content {
+                display: flex;
+                align-items: center;
+                column-gap: 15px;
+                padding: 10px;
+                cursor: pointer;
+                transition: 0.3s;
+
+                &:hover {
+                    background: rgba(0, 0, 0, 0.04);
+
+                    .title {
+                        color: white;
+                    }
+                }
+
+                &.active {
+                    background: #0f1017;
+
+                    .title {
+                        color: white;
+                    }
+                }
+
+                .icon {
+                    flex: 0 0 30px;
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    margin-right: 0px;
+                }
+
+                .title {
+                    flex: 1;
+                    color: #6d6e7e;
+                    transition: 0.3s;
+                    max-width: 0px;
+                    overflow: hidden;
+                }
+            }
+        }
+    }
+}
+
+.routerContentBefore {
+    margin-left: 66px;
+}
+
+.routerContentAfter {
+    margin-left: 241px;
+}
+.box_shadow{
+    box-shadow: 0px 4px 7px #b4b4b4;
+}
+
+.dark_box_shadow{
+    box-shadow: 0px 4px 7px #38444D;
+
+}
+
+.mainHeadBar {
+    background-color: var(--sidenav-color)!important;
+    top: 0;
+    position: fixed;
+    z-index: 3;
+}
+
+.contentDiv {
+    position: relative !important;
+    margin-top: 65px
+}
+
+.scroll {
+    position: fixed;
+    overflow: hidden;
+
+}
+
+.pointer{
+    cursor: pointer;
+}

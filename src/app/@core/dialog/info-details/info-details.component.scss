@@ -1,0 +1,29 @@
+.mat-mdc-dialog-content {
+    max-height: none;
+    width:35vw;
+}
+
+.tilteContainer {
+    width: 100% !important;
+    display: flex;
+}
+
+.titleText {
+    width: 90% !important;
+    color: rgba(8, 139, 137, 255);
+    font-size: xx-large;
+    font-weight: 600;
+}
+.clearIcon {
+    width: 10% !important;
+    display: flex;
+    justify-content: end;
+}
+.infoData{
+   display: flex;
+   justify-content: space-between;
+   font-size: larger;
+}
+.InterviewData{
+    margin-top: 15px;
+}

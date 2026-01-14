@@ -1,0 +1,167 @@
+<mat-dialog-content>
+    <form [formGroup]="InterviewForm">
+        <!-- title Content -->
+        <div class="tilteContainer">
+            <div class="titleText">
+                <div *ngIf="addInterviewFlag">Add Interview Details</div>
+                <div *ngIf="updateInterviewFlag">Edit Interview Details</div>
+            </div>
+            <div class="clearIcon">
+                <mat-icon color="warn" [mat-dialog-close]="true">close</mat-icon>
+            </div>
+        </div>
+        <!-- interview Date Content -->
+        <!-- <div class="interviewDateContainer">
+            <div class="interviewDateContent">
+                <mat-form-field >
+                    <mat-label>Interview Date</mat-label>
+                    <input matInput [matDatepicker]="picker" [max]="interviewDate" formControlName="date"
+                        [value]="InterviewForm.get('date')?.value " ng-model-options="{ timezone: 'utc' }">
+                    <mat-datepicker-toggle matIconSuffix [for]="picker"></mat-datepicker-toggle>
+                    <mat-datepicker #picker></mat-datepicker>
+                </mat-form-field>
+            </div>
+            <div class="interviewtimeContent">
+                <div>
+                    <ngb-timepicker formControlName="time" [meridian]="meridian" />
+                </div>
+            </div>
+        </div> -->
+
+            
+
+        <!-- Bde techStack content -->
+        <div class=" interviewMargin">
+            <div>
+                <mat-form-field>
+                    <mat-label>Resource</mat-label>
+                    <input matInput type="text" formControlName="resource" readonly>
+                </mat-form-field>
+            </div>
+            <div>
+                <mat-form-field>
+                    <mat-label>BDE</mat-label>
+                    <mat-select formControlName="bde">
+                        <mat-option [value]="bde.email" *ngFor="let bde of bdes">{{bde.name}}</mat-option>
+                    </mat-select>
+                </mat-form-field>
+            </div>
+            <div>
+                <mat-form-field class="width">
+                    <mat-label>Tech Stack</mat-label>
+                    <mat-select formControlName="techStack">
+                        <mat-option [value]="Tech" *ngFor="let Tech of techStack">{{Tech}}</mat-option>
+                    </mat-select>
+                </mat-form-field>
+            </div>
+        </div>
+        <!-- experience round content -->
+        <div class="interviewDetailsContainer">
+            <div>
+                <mat-form-field>
+                    <mat-label>Exp-Year</mat-label>
+                    <mat-select formControlName="years">
+                        <mat-option [value]="Year" *ngFor="let Year of years">{{Year}}</mat-option>
+                    </mat-select>
+                </mat-form-field>
+            </div>
+            <div>
+                <mat-form-field>
+                    <mat-label>Exp-Month</mat-label>
+                    <mat-select formControlName="months">
+                        <mat-option [value]="Month" *ngFor="let Month of months">{{Month}}</mat-option>
+                    </mat-select>
+                </mat-form-field>
+            </div>
+            <div>
+                <div>
+                    <mat-form-field class=" ">
+                        <mat-label>Round</mat-label>
+                        <mat-select formControlName="round">
+                            <mat-option [value]="level" *ngFor="let level of round">{{level}}</mat-option>
+                        </mat-select>
+                    </mat-form-field>
+                </div>
+            </div>
+        </div>
+        <!-- vendor interviewer content -->
+        <div class="interviewDetailsContainer">
+            <div>
+                <mat-form-field>
+                    <mat-label>Vendor</mat-label>
+                    <input matInput type="text"  formControlName="vendor">
+                    <!-- <mat-error *ngIf="vendor?.hasError('required')">Enter the First
+                        Name</mat-error> -->
+                       
+                </mat-form-field>
+            </div>
+            <div>
+                <mat-form-field>
+                    <mat-label>Interviewer</mat-label>
+                    <input matInput type="text"  formControlName="interviewer">
+                </mat-form-field>
+            </div>
+            <div>
+                <mat-form-field>
+                    <mat-label>Client</mat-label>
+                    <input matInput type="text"  formControlName="client">
+                </mat-form-field>
+            </div>
+        </div>
+<!-- status recording feedback Content -->
+        <div class="interviewDetailsContainer">
+            <div>
+                <mat-form-field>
+                    <mat-label>Status</mat-label>
+                    <mat-select formControlName="status">
+                        <mat-option [value]="InterviewStatus"
+                            *ngFor="let InterviewStatus of status">{{InterviewStatus}}</mat-option>
+                    </mat-select>
+                </mat-form-field>
+            </div>
+            <!-- <div class="col-4 p-0 RecordingBar">
+                            <label for="recording">Recording</label>
+                            <input type="file" (change)="onFileSelected($event)" placeholder="Recording"
+                                formControlName="recording">
+                        </div> -->
+            <div>
+                <mat-form-field>
+                    <mat-label>Recording</mat-label>
+                    <input matInput type="url"  formControlName="recording">
+                </mat-form-field>
+            </div>
+            <div class="interviewContainer">
+                <div class="interviewDateTextripple">Interview Date</div>
+                <!-- value="InterviewForm.get('date')?.value " -->
+                <input type="datetime-local"  formControlName="date"  [max]="interviewDateTime" class="interviewDate">
+                <!-- <label for="text-input" class="interviewDateText">Enter text</label> -->
+                
+            </div>
+        </div>
+        <div class="interviewDetailsContainer">
+            <mat-form-field class="userFeedbackContainer">
+                <mat-label>User Feedback</mat-label>
+                <textarea style="overflow:auto;resize:none" rows="3" matInput type="text"
+                    formControlName="feedback"></textarea>
+            </mat-form-field>
+        </div>
+
+        <div>
+            <mat-form-field>
+                <mat-label>Cc</mat-label>
+                <mat-select multiple formControlName="cc">
+                    <mat-option [value]="cc_holders_mail"
+                        *ngFor="let cc_holders_mail of cc_holders">{{cc_holders_mail}}</mat-option>
+                </mat-select>
+            </mat-form-field>
+        </div>
+        <div class="saveButton">
+            <!-- cdkFocusInitial -->
+            <!-- [mat-dialog-close]="successDialog" -->
+            <mat-icon *ngIf="addInterviewFlag" class="sendButton pointer"  mat-button (click)="submitForm()">send</mat-icon>
+
+            <!-- <button *ngIf="addInterviewFlag" class="saveButtonText"  mat-button (click)="submitForm()"  >Save</button> -->
+            <button *ngIf="updateInterviewFlag" class="saveButtonText"  mat-button (click)="submitForm()"  >Update</button>
+        </div>
+    </form>
+</mat-dialog-content>

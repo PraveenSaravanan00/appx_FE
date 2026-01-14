@@ -1,0 +1,376 @@
+.card {
+  box-shadow: rgba(0, 0, 0, 0.4) 0px 30px 150px;
+}
+
+.textColor {
+  color: rgba(8, 139, 137, 255) !important;
+
+}
+
+.checkbox {
+  padding: 0 10px 0 0px;
+
+}
+
+.checkBoxColor {
+  color: "#088b89" !important;
+}
+
+.image {
+  object-fit: fill;
+}
+
+.img {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 10px;
+}
+
+.buttonColor {
+  color: white;
+  background-color: rgba(8, 139, 137, 255) !important;
+  box-shadow: none !important;
+}
+
+.emailButton {
+  border: none !important;
+  outline: none !important;
+  border-bottom: 1px solid rgba(167, 167, 167, 255) !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+  width: 90%;
+}
+
+.fptextColor {
+  font-size: medium;
+  color: rgba(8, 139, 137, 255) !important;
+  border: none;
+}
+
+.signText {
+  padding: 1rem 0rem 0rem 0rem;
+}
+
+.lock {
+  height: 60px;
+  width: 60px;
+}
+
+.subText {
+  text-align: center;
+}
+
+.forgettextColor {
+  width: 100%;
+  color: rgba(8, 139, 137, 255) !important;
+  background-color: white !important;
+  box-shadow: none !important;
+  border: none !important;
+}
+
+.keyboardArrow {
+  transform: scale(1.5);
+}
+
+.passwordIcon {
+  position: absolute;
+  right: 60px;
+}
+
+.resendButton {
+  color: rgba(8, 139, 137, 255) !important;
+  background-color: white !important;
+  box-shadow: none !important;
+  border: none !important;
+  border: none;
+  text-decoration: none;
+}
+
+.backLogin {
+  width: 100%;
+  font-weight: 400;
+  color: rgba(8, 139, 137, 255) !important;
+  background-color: white !important;
+  box-shadow: none !important;
+  border: none !important;
+}
+
+.otpContainer {
+  width: 100% !important;
+  border: none;
+}
+
+.otpCells {
+  text-align: center !important;
+  width: 50px !important;
+  height: 50px !important;
+  border-radius: 5px;
+  font-size: large;
+  border: 1px solid rgba(167, 167, 167, 255);
+}
+
+.validationError {
+  color: red;
+  font-size: medium;
+  margin-left: 36px;
+}
+
+::ng-deep .success {
+  color: white;
+  background: rgba(8, 139, 137, 255) !important;
+  border-radius: 2px !important;
+}
+
+::ng-deep .error {
+  color: white;
+  background: #F44336 !important;
+  border-radius: 2px !important;
+}
+
+::ng-deep.mat-mdc-snack-bar-container {
+  --mdc-snackbar-container-color: none --mdc-snackbar-supporting-text-color: rgba(255, 255, 255, 0.87);
+  --mat-snack-bar-button-color: none;
+}
+
+@media screen and (max-width: 1600px) {
+  .validationError {
+    margin-left: 36px;
+  }
+
+  .img-container {
+    width: 55%;
+  }
+
+  .form-container {
+    width: 45%;
+  }
+}
+
+@media screen and (max-width: 1450px) {
+  .validationError {
+    margin-left: 36px;
+  }
+
+  .img-container {
+    width: 60%;
+  }
+
+  .form-container {
+    width: 40%;
+  }
+}
+
+@media screen and (max-width: 1280px) {
+  .validationError {
+    margin-left: 36px;
+  }
+
+  .img-container {
+    width: 50% !important;
+  }
+
+  .form-container {
+    width: 50% !important;
+  }
+
+}
+
+@media screen and (max-width: 1066px) {
+  .validationError {
+    margin-left: 36px;
+  }
+
+  .img-container {
+    width: 60%;
+  }
+
+  .form-container {
+    width: 40%;
+  }
+}
+
+@media screen and (max-width: 1400px) {
+  .validationError {
+    margin-left: 36px;
+  }
+
+  .otpContainer {
+    width: 100%
+  }
+
+  .otpCells {
+    text-align: center !important;
+    width: 40px !important;
+    height: 40px !important;
+    border-radius: 5px;
+    font-size: large;
+    border: 1px solid rgba(167, 167, 167, 255);
+  }
+}
+
+@media screen and (max-width: 768px) {
+  .validationError {
+    margin-left: 36px;
+  }
+
+  .passwordIcon {
+    right: 20px;
+  }
+
+  .otpContainer {
+    width: 100%
+  }
+
+  .otpCells {
+    text-align: center !important;
+    width: 40px !important;
+    height: 40px !important;
+    border-radius: 5px;
+    font-size: large;
+    border: 1px solid rgba(167, 167, 167, 255);
+  }
+
+  .img-container {
+    display: none !important;
+  }
+
+  .form-container {
+    width: 100% !important;
+    display: flex;
+    justify-content: center;
+  }
+
+  .card {
+    border-radius: 1rem;
+    width: 90%;
+    margin: 0 auto;
+  }
+}
+
+@media screen and (max-width: 767px) {
+  .validationError {
+    margin-left: 36px;
+  }
+
+  .passwordIcon {
+    right: 20px;
+  }
+
+  .otpContainer {
+    width: 100%
+  }
+
+  .otpCells {
+    text-align: center !important;
+    width: 40px !important;
+    height: 40px !important;
+    border-radius: 5px;
+    font-size: large;
+    border: 1px solid rgba(167, 167, 167, 255);
+  }
+
+  .form-container {
+    width: 100% !important;
+    display: flex;
+    justify-content: center;
+  }
+
+  .card {
+    box-shadow: none;
+    --bs-card-border-color: white
+  }
+}
+
+
+
+@media screen and (max-width: 425px) {
+  .validationError {
+    margin-left: 36px;
+  }
+
+  .form-container {
+    width: 100% !important;
+    display: flex;
+    justify-content: center;
+  }
+}
+
+@media screen and (max-width: 375px) {
+
+  .validationError {
+    margin-left: 36px;
+  }
+
+  .form-container {
+    width: 100% !important;
+    display: flex;
+    justify-content: center;
+  }
+}
+
+@media screen and (max-width: 320px) {
+  .validationError {
+    margin-left: 36px;
+  }
+
+  .otpContainer {
+    width: 100%
+  }
+
+  .otpCells {
+    text-align: center !important;
+    width: 40px !important;
+    height: 40px !important;
+    border-radius: 5px;
+    font-size: large;
+    border: 1px solid rgba(167, 167, 167, 255);
+  }
+
+  .form-container {
+    width: 100% !important;
+    display: flex;
+    justify-content: center;
+  }
+}
+
+
+
+.sendOtp {
+  float: right;
+  cursor: pointer;
+  color: rgba(8, 139, 137, 255) !important;
+
+}
+
+.topBtn {
+  margin-top: 20px;
+}
+
+.marginTop {
+  margin-top: 25px !important;
+
+}
+
+.backIcon {
+  color: black;
+  cursor: pointer;
+
+}
+
+mat-spinner {
+  zoom: 0.1
+}
+
+.spinner {
+  display: flex;
+  justify-content: right;
+}
+
+
+@media (min-width: 1200px) {
+  .col-xl-10 {
+    flex: 0 0 auto;
+    width: 86.33333333%;
+  }
+}

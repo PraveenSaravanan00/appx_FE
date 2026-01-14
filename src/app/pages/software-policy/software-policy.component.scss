@@ -1,0 +1,53 @@
+
+
+.holidayHead {
+    font-size: x-large;
+    font-weight: bold;
+    color: #088b89 !important;
+}
+
+.head {
+    display: flex;
+    justify-content: center;
+    margin-top: 6%;
+}
+
+.mat-mdc-row:nth-child(odd) {
+    background-color: #F5F5F5;
+    /* Set the background color for even rows */
+}
+
+mat-header-cell {
+    background-color: #F5F5F5 !important;
+}
+
+.listBtn {
+    margin-bottom: 15px;
+    background-color: #088b89 !important;
+    color: white !important;
+}
+
+
+.listBtnNone {
+    margin-bottom: 15px;
+    background-color: white !important;
+    color: #088b89 !important;
+    // color: #088b89 !important;
+    border: 2px solid #088b89 !important;
+    //  border:  #088b89 !important ;
+}
+
+.buttonsDiv {
+    column-gap: 1%;
+}
+
+.tableSize {
+    width: 50%;
+}
+
+.outerWidth {
+    display: flex;
+    width: 100%;
+    justify-content: center;
+}
+

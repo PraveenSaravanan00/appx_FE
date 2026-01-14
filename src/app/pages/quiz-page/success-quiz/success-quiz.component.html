@@ -1,0 +1,132 @@
+<div class="containers">
+  <div>
+    <div class="d-flex">
+      <div class="title">Quiz Application UI</div>
+    </div>
+    <div class="questionContainer" *ngIf="questionsInit">
+      <div class="question">
+        <mat-spinner *ngIf="spinner" class="spinner"></mat-spinner>
+        <div *ngFor="let questions of questionData;let i=index">
+          <mat-card class="questionCard">
+            <mat-card-header>
+              <mat-card-title>Question {{questionNumber}} </mat-card-title>
+            </mat-card-header>
+            <mat-card-content>
+              <p>{{questions.questions}}</p>
+            </mat-card-content>
+          </mat-card>
+          <div *ngIf="withOptions">
+            <mat-radio-group [value]="chooseObject[questionNumber]">
+              <mat-card (click)="ChoosedAnswers($event)" class="option">
+                <mat-card-content>
+                  <p><mat-radio-button [value]="questions.optionA">{{questions.optionA}}</mat-radio-button></p>
+                </mat-card-content>
+              </mat-card>
+              <mat-card (click)="ChoosedAnswers($event)" class="option">
+                <mat-card-content>
+                  <p><mat-radio-button [value]="questions.optionB">{{questions.optionB}}</mat-radio-button></p>
+                </mat-card-content>
+              </mat-card>
+
+              <mat-card (click)="ChoosedAnswers($event)" class="option">
+                <mat-card-content>
+                  <p><mat-radio-button [value]="questions.optionC">{{questions.optionC}}</mat-radio-button></p>
+                </mat-card-content>
+              </mat-card>
+
+              <mat-card (click)="ChoosedAnswers($event)" class="option">
+                <mat-card-content>
+                  <p><mat-radio-button [value]="questions.optionD">{{questions.optionD}}</mat-radio-button></p>
+                </mat-card-content>
+              </mat-card>
+              <div class="d-flex justify-content-center gap-5" style="position: absolute;
+              bottom: 3%;
+              right: 65%;">
+                <button class="prenextButtonColor" (click)="previous()" mat-raised-button
+                  [disabled]="prevButton">Prev</button>
+                <button class="prenextButtonColor" (click)="next()" mat-raised-button
+                  [disabled]="nextButton">Next</button>
+              </div>
+            </mat-radio-group>
+          </div>
+          <div *ngIf="withOutOptions">
+            <div class="my-5">
+              <mat-card (keyup)="ChoosedAnswers($event)" class="w-100">
+                <mat-card-content>
+                  <p>
+                    
+                    <textarea [value]="chooseObject[questionNumber]==undefined?'':chooseObject[questionNumber]"  type="text" matInput class="w-100" rows="5" ></textarea>
+                  </p>
+                </mat-card-content>
+              </mat-card>
+            </div>
+            <div class="d-flex justify-content-center gap-5" style="position: absolute;
+            bottom: 2%;
+            right: 65%;">
+              <button class="prenextButtonColor" (click)="previous()" mat-raised-button
+                [disabled]="prevButton">Prev</button>
+              <button class="prenextButtonColor" (click)="next()" mat-raised-button
+                [disabled]="nextButton">Next</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <div class="Buttoncontroller">
+        <div class="buttonsalign">
+          <div *ngFor="let questionNumber of allData;let i=index">
+            <button class="buttonController" (click)="oneQuestion(1,i+1)" mat-raised-button
+              [ngStyle]="chooseObject[i+1]?{'background-color': '#3b3386','color':'white'}:{'background-color': 'white'}">{{i+1}}</button>
+          </div>
+        </div>
+        <div class="buttonalign">
+          <div class="submitButton">
+            <button class="submit" style="position: absolute;
+            bottom: 3%;
+            right: 12%;" (click)="answerChecking()" [disabled]="submitButton" mat-flat-button>Submit</button>
+          </div>
+        </div>
+      </div>
+      <div class="timer">{{display}}</div>
+      <mat-icon class="clearIcon" (click)="quit()">clear</mat-icon>
+    </div>
+    <div class="answerContainer" *ngIf="questionsInit==false">
+      <mat-card class="successcard">
+        <div class="cleariconContainer">
+          <mat-icon (click)="quit()">clear</mat-icon>
+        </div>
+        <div *ngIf="successMessage">
+          <mat-card-header>
+            <mat-card-title>
+              <p class="cardTitle">Completed Successfully
+                <mat-icon class="successIcon">done_outline</mat-icon>
+              </p>
+
+            </mat-card-title>
+          </mat-card-header>
+          <mat-card-content>
+            <p class="CorrectAnswer">Correct Answers {{correctAnswerCount}}</p>
+            <p class="wrongAnswer">Wrong Answers {{wrongAnswerCount}}</p>
+            <p class="wrongAnswer">Not Checked questions {{NotChoosed}}</p>
+          </mat-card-content>
+          <div class="d-flex gap-5">
+            <button mat-raised-button class="cardButton" (click)="playAgain()">Play again</button>
+            <button mat-raised-button class="cardButton" (click)="backtoQuiz()">Back to Home</button>
+          </div>
+        </div>
+        <div *ngIf="timeoutMessage">
+          <mat-card-header>
+            <mat-card-title>
+              <p class="cardTitle">Time Out
+                <mat-icon class="successIcon">done_outline</mat-icon>
+              </p>
+            </mat-card-title>
+          </mat-card-header>
+          <div class="d-flex gap-5">
+            <button mat-raised-button class="cardButton" (click)="timeoutMessages()">Ok</button>
+          </div>
+        </div>
+      </mat-card>
+    </div>
+  </div>
+</div>

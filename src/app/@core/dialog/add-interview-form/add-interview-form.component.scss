@@ -1,0 +1,135 @@
+.tilteContainer {
+    width: 100% !important;
+    display: flex;
+}
+
+.mat-mdc-dialog-content[_ngcontent-ng-c2525141186] {
+    background-color:var(--new_card-color)!important ;
+}
+.titleText {
+    width: 90% !important;
+    color: rgba(8, 139, 137, 255);
+    font-size: xx-large;
+    font-weight: 600;
+}
+
+.clearIcon {
+    width: 10% !important;
+    display: flex;
+    justify-content: end;
+}
+
+.interviewDateContainer {
+    width: 100% !important;
+    display: flex;
+    gap: 20px;
+}
+
+.interviewDateContent {
+    width: 50% !important;
+
+}
+
+.interviewtimeContent {
+    width: 50% !important;
+    display: flex;
+    justify-content: start;
+}
+
+.interviewMargin {
+    margin-top: 30px;
+    width: 100% !important;
+    display: flex;
+    gap: 20px;
+}
+
+.interviewDetailsContainer {
+    width: 100% !important;
+    display: flex;
+    gap: 20px;
+    margin-top: 15px;
+}
+
+.userFeedbackContainer {
+    width: 100% !important;
+}
+
+.saveButton {
+    margin-bottom: 10px;
+    margin-right: 10px;
+    display: flex;
+    justify-content: end;
+}
+
+.sendButton{
+    color: rgba(8, 139, 137, 255);
+    font-size: 25px;
+}
+
+.saveButtonText {
+    color: white;
+    background-color: rgba(8, 139, 137, 255);
+}
+
+.mat-mdc-dialog-content {
+    max-height: none;
+}
+
+.interviewContainer {
+    width: 212px;
+}
+
+.interviewDate {
+    width: 100%;
+    font-size: 16px;
+    padding: 10px 0;
+    border: none;
+    border-bottom: 1px solid #ccc;
+    background-color: transparent;
+    outline: none;
+    transition: border-color 0.3s;
+    height: 57px;
+    background-color: whitesmoke;
+    color: #757575;
+    padding: 0px 11px;
+}
+
+.pointer{
+    cursor: pointer;
+}
+
+.interviewDate:focus {
+    border-bottom: 2px solid #6200ee;
+}
+
+.interviewDateText {
+    position: absolute;
+    left: 0;
+    top: 24px;
+    font-size: 16px;
+    color: #757575;
+    transition: transform 0.2s, color 0.2s;
+    transform-origin: left top;
+    pointer-events: none;
+}
+
+.interviewDate:focus~.interviewDateText,
+.interviewDate:not(:placeholder-shown)~.interviewDateText {
+    transform: translateY(-20px) scale(0.75);
+    color: #6200ee;
+}
+
+.interviewDateTextripple {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background-color: #6200ee;
+    transform: scaleX(0);
+    transition: transform 0.3s;
+}
+
+.interviewDate:focus~.interviewDateTextripple {
+    transform: scaleX(1);
+}

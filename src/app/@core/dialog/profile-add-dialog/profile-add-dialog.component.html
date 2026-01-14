@@ -1,0 +1,529 @@
+<div>
+    
+</div>
+<div class="aboutDetails" *ngIf="aboutStatus">
+    <h1 class="h1">About</h1>
+    <form class="example-form" [formGroup]="aboutForm">
+        <mat-form-field class="example-full-width">
+            <mat-label>About</mat-label>
+            <input matInput #message maxlength="256" placeholder="Ex. Hello, I am Creative Graphic Designer..."
+                formControlName="about">
+            <mat-hint align="end">{{message.value.length}} / 256</mat-hint>
+            <mat-error class="error" *ngIf="aboutForm.get('about')?.hasError('required')">
+                About is required
+            </mat-error>
+            <mat-error class="error" *ngIf="aboutForm.get('about')?.hasError('maxlength')">
+                Enter only 256 Characters
+            </mat-error>
+            <mat-error class="error" *ngIf="aboutForm.get('about')?.hasError('pattern')">
+                Special Characters are restricted
+            </mat-error>
+        </mat-form-field>
+    </form>
+    <div mat-dialog-actions class="dialogButton">
+        <button mat-raised-button color="" class="buttonYes" (click)="aboutSubmit()">Submit</button>
+        <button mat-raised-button cdkFocusInitial class="buttonNo" (click)="cancel()">Cancel</button>
+    </div>
+</div>
+<div class="personalDetails" *ngIf="profileStatus">
+    <h1 class="h1">Personal Details</h1>
+    <form class="example-form" [formGroup]="personalDetailsForm">
+        <mat-form-field class="example-full-width">
+            <mat-label>Name</mat-label>
+            <input #name placeholder="Ex. mark sing" maxlength="30" matInput formControlName="fullName">
+            <mat-hint align="end">{{name.value.length}} / 30</mat-hint>
+            <mat-error class="error" *ngIf="personalDetailsForm.get('fullName')?.hasError('required')">
+                Name is required
+            </mat-error>
+            <mat-error class="error" *ngIf="personalDetailsForm.get('fullName')?.hasError('pattern')">
+                Enter Letters only
+            </mat-error>
+            <mat-error class="error" *ngIf="personalDetailsForm.get('fullName')?.hasError('maxlength')">
+                Enter only 30 Letters
+            </mat-error>
+        </mat-form-field>
+        <mat-form-field class="example-full-width">
+            <mat-label>Branch</mat-label>
+            <mat-select formControlName="branch">
+                <mat-option value="kovilpatti">Kovilpatti</mat-option>
+                <mat-option value="madurai">Madurai</mat-option>
+                <mat-option value="coimbatore">Coimbatore</mat-option>
+            </mat-select>
+            <mat-error class="error" *ngIf="personalDetailsForm.get('branch')?.hasError('required')">
+                Branch is required
+            </mat-error>
+        </mat-form-field>
+
+        <mat-form-field class="example-full-width">
+            <mat-label>Date of Birth</mat-label>
+            <input matInput [matDatepicker]="datePicker1" formControlName="dob">
+            <mat-datepicker-toggle matIconSuffix [for]="datePicker1"></mat-datepicker-toggle>
+            <mat-datepicker #datePicker1></mat-datepicker>
+            <mat-error class="error" *ngIf="personalDetailsForm.get('dob')?.hasError('required')">
+                Date of Birth is required
+            </mat-error>
+        </mat-form-field>
+        <mat-form-field class="example-full-width">
+            <mat-label>Father Name</mat-label>
+            <input placeholder="Ex. david" maxlength="30" #fatherName matInput formControlName="fatherName">
+            <mat-hint align="end">{{fatherName.value.length}} / 30</mat-hint>
+            <mat-error class="error" *ngIf="personalDetailsForm.get('fatherName')?.hasError('required')">
+                Father Name is required
+            </mat-error>
+            <mat-error class="error" *ngIf="personalDetailsForm.get('fatherName')?.hasError('pattern')">
+                Enter Letters only
+            </mat-error>
+            <mat-error class="error" *ngIf="personalDetailsForm.get('fatherName')?.hasError('maxlength')">
+                Enter only 30 Letters
+            </mat-error>
+        </mat-form-field>
+        <div class="yearPickerDiv">
+            <app-year-picker [yearLabel]="'Date of Joining'"
+                (monthYear)='startingYearMonthChild($event)'></app-year-picker>
+        </div>
+
+        <mat-form-field class="example-full-width">
+            <mat-label>Email</mat-label>
+            <input readonly type="email" matInput placeholder="Ex. mitrah@gmail.com" formControlName="email">
+            <mat-error class="error" *ngIf="personalDetailsForm.get('email')?.hasError('required')">
+                Email is required
+            </mat-error>
+            <mat-error class="error" *ngIf="personalDetailsForm.get('email')?.hasError('pattern')">
+                Enter the valid email ID
+            </mat-error>
+        </mat-form-field>
+        <mat-form-field class="example-full-width">
+            <mat-label>Phone</mat-label>
+            <input type="tel" matInput placeholder="9876543210" formControlName="phone">
+            <mat-error class="error" *ngIf="personalDetailsForm.get('phone')?.hasError('required')">
+                Phone is required
+            </mat-error>
+            <mat-error class="error" *ngIf="personalDetailsForm.get('phone')?.hasError('pattern')">
+                Enter 10 digit Mobile Number
+            </mat-error>
+        </mat-form-field>
+        <mat-form-field class="example-full-width">
+            <mat-label>Zip Code</mat-label>
+            <input matInput #postalCode maxlength="6" placeholder="Ex. 641668" formControlName="zipCode">
+            <mat-hint align="end">{{postalCode.value.length}} / 6</mat-hint>
+            <mat-error class="error" *ngIf="personalDetailsForm.get('zipCode')?.hasError('required')">
+                Zip Code is required
+            </mat-error>
+            <mat-error class="error" *ngIf="personalDetailsForm.get('zipCode')?.hasError('pattern')">
+                Enter 6 digit zip number
+            </mat-error>
+        </mat-form-field>
+        <mat-form-field class="example-full-width">
+            <mat-label>Address</mat-label>
+            <input matInput #add maxlength="256" placeholder="Ex. 23g, main street..." formControlName="address">
+            <mat-hint align="end">{{add.value.length}} / 256</mat-hint>
+            <mat-error class="error" *ngIf="personalDetailsForm.get('address')?.hasError('required')">
+                Address is required
+            </mat-error>
+            <mat-error class="error" *ngIf="personalDetailsForm.get('address')?.hasError('maxlength')">
+                Enter only 256 Characters
+            </mat-error>
+            <mat-error class="error" *ngIf="personalDetailsForm.get('address')?.hasError('pattern')">
+                Special Characters are restricted
+            </mat-error>
+        </mat-form-field>
+    </form>
+    <div mat-dialog-actions class="dialogButton">
+        <button mat-raised-button color="" class="buttonYes" (click)="personalDetailsubmit()">Submit</button>
+        <button mat-raised-button cdkFocusInitial class="buttonNo" (click)="cancel()">Cancel</button>
+    </div>
+</div>
+<div class="educationalDetail" *ngIf="educationalStatus">
+    <h1 class="h1">Educational Details</h1>
+    <form class="example-form" [formGroup]="educationalForm">
+        <mat-form-field class="example-full-width">
+            <mat-label>Degree</mat-label>
+            <mat-select formControlName="degree">
+                <mat-option value="Bachelor of Engineering">Bachelor of Engineering</mat-option>
+                <mat-option value="Master of Engineering">Master of Engineering</mat-option>
+                <mat-option value="Bachelor of Computer Applications">Bachelor of Computer Applications</mat-option>
+                <mat-option value="Master of Computer Applications">Master of Computer Applications</mat-option>
+                <mat-option value="Bachelor of Science in Computer Science.">Bachelor of Science in Computer
+                    Science.</mat-option>
+            </mat-select>
+            <mat-error class="error" *ngIf="educationalForm.get('degree')?.hasError('required')">
+                Degree is required
+            </mat-error>
+        </mat-form-field>
+        <mat-form-field class="example-full-width">
+            <mat-label>Major</mat-label>
+            <input placeholder="Computer Application" maxlength="70" #major matInput formControlName="major">
+            <mat-hint align="end">{{major.value.length}} / 70</mat-hint>
+            <mat-error class="error" *ngIf="educationalForm.get('major')?.hasError('required')">
+                Major is required
+            </mat-error>
+            <mat-error class="error" *ngIf="educationalForm.get('major')?.hasError('maxlength')">
+                Enter only 70 Characters
+            </mat-error>
+        </mat-form-field>
+        <mat-form-field class="example-full-width">
+            <mat-label>Institute</mat-label>
+            <input placeholder="Ex. Anna university, Chennai" maxlength="70" #institute matInput
+                formControlName="institute">
+            <mat-hint align="end">{{institute.value.length}} / 70</mat-hint>
+            <mat-error class="error" *ngIf="educationalForm.get('institute')?.hasError('required')">
+                Institute is required
+            </mat-error>
+            <mat-error class="error" *ngIf="educationalForm.get('institute')?.hasError('maxlength')">
+                Enter only 70 Characters
+            </mat-error>
+        </mat-form-field>
+        <div class="example-full-width colGap">
+            <app-year-picker [yearLabel]="'Starting'" (monthYear)='startingYearMonthChild($event)'></app-year-picker>
+            <app-year-picker [yearLabel]="'Ending'" (monthYear)='endingYearMonthChild($event)'></app-year-picker>
+        </div>
+    </form>
+    <div mat-dialog-actions class="dialogButton">
+        <button mat-raised-button color="" class="buttonYes" (click)="educationalSubmit()">Submit</button>
+        <button mat-raised-button cdkFocusInitial class="buttonNo" (click)="cancel()">Cancel</button>
+    </div>
+</div>
+
+<div class="educationalDetail" *ngIf="educationalEditStatus">
+    <h1 class="h1">Educational Details</h1>
+    <form class="example-form" [formGroup]="educationalForm">
+        <mat-form-field class="example-full-width">
+            <mat-label>Degree</mat-label>
+            <mat-select formControlName="degree">
+                <mat-option value="Bachelor of Engineering">Bachelor of Engineering</mat-option>
+                <mat-option value="Master of Engineering">Master of Engineering</mat-option>
+                <mat-option value="Bachelor of Computer Applications">Bachelor of Computer Applications</mat-option>
+                <mat-option value="Master of Computer Applications">Master of Computer Applications</mat-option>
+                <mat-option value="Bachelor of Science in Computer Science.">Bachelor of Science in Computer
+                    Science.</mat-option>
+            </mat-select>
+            <mat-error class="error" *ngIf="educationalForm.get('degree')?.hasError('required')">
+                Degree is required
+            </mat-error>
+        </mat-form-field>
+        <mat-form-field class="example-full-width">
+            <mat-label>Major</mat-label>
+            <input placeholder="Computer Application" maxlength="70" #major matInput formControlName="major">
+            <mat-hint align="end">{{major.value.length}} / 70</mat-hint>
+            <mat-error class="error" *ngIf="educationalForm.get('major')?.hasError('required')">
+                Major is required
+            </mat-error>
+            <mat-error class="error" *ngIf="educationalForm.get('major')?.hasError('maxlength')">
+                Enter only 70 Characters
+            </mat-error>
+        </mat-form-field>
+        <mat-form-field class="example-full-width">
+            <mat-label>Institute</mat-label>
+            <input placeholder="Ex. Anna university, Chennai" maxlength="70" #institute matInput
+                formControlName="institute">
+            <mat-hint align="end">{{institute.value.length}} / 70</mat-hint>
+            <mat-error class="error" *ngIf="educationalForm.get('institute')?.hasError('required')">
+                Institute is required
+            </mat-error>
+            <mat-error class="error" *ngIf="educationalForm.get('institute')?.hasError('maxlength')">
+                Enter only 70 Characters
+            </mat-error>
+        </mat-form-field>
+        <div class="example-full-width colGap">
+            <app-year-picker [yearLabel]="'Starting'" (monthYear)='startingYearMonthChild($event)'></app-year-picker>
+            <app-year-picker [yearLabel]="'Ending'" (monthYear)='endingYearMonthChild($event)'></app-year-picker>
+        </div>
+    </form>
+    <div mat-dialog-actions class="dialogButton">
+        <button mat-raised-button color="" class="buttonYes" (click)="educationalEditSubmit()">Submit</button>
+        <button mat-raised-button cdkFocusInitial class="buttonNo" (click)="cancel()">Cancel</button>
+    </div>
+</div>
+<div class="employmenyDetail" *ngIf="employmentStatus">
+    <h1 class="h1">Employment Details</h1>
+    <form class="example-form" [formGroup]="employmentForm">
+        <mat-form-field class="example-full-width">
+            <mat-label>Role</mat-label>
+            <input placeholder="UI/UX designer" maxlength="70" #role matInput formControlName="role">
+            <mat-hint align="end">{{role.value.length}} / 70</mat-hint>
+            <mat-error class="error" *ngIf="employmentForm.get('role')?.hasError('required')">
+                Role is required
+            </mat-error>
+            <mat-error class="error" *ngIf="employmentForm.get('role')?.hasError('pattern')">
+                Enter the valid role
+            </mat-error>
+            <mat-error class="error" *ngIf="employmentForm.get('role')?.hasError('maxlength')">
+                Enter only 70 Characters
+            </mat-error>
+        </mat-form-field>
+        <mat-form-field class="example-full-width">
+            <mat-label>Category</mat-label>
+            <input placeholder="Senior" matInput maxlength="70" #category formControlName="category">
+            <mat-hint align="end">{{category.value.length}} / 70</mat-hint>
+            <mat-error class="error" *ngIf="employmentForm.get('category')?.hasError('required')">
+                Category is required
+            </mat-error>
+            <mat-error class="error" *ngIf="employmentForm.get('category')?.hasError('pattern')">
+                Enter the valid category
+            </mat-error>
+            <mat-error class="error" *ngIf="employmentForm.get('category')?.hasError('maxlength')">
+                Enter only 70 Characters
+            </mat-error>
+        </mat-form-field>
+        <mat-form-field class="example-full-width">
+            <mat-label>Description</mat-label>
+            <input matInput #desc maxlength="256" placeholder="Ex. Team management is key role in this company."
+                formControlName="description">
+            <mat-hint align="end">{{desc.value.length}} / 256</mat-hint>
+            <mat-error class="error" *ngIf="employmentForm.get('description')?.hasError('required')">
+                Description is required
+            </mat-error>
+            <mat-error class="error" *ngIf="employmentForm.get('description')?.hasError('maxlength')">
+                Enter only 256 Characters
+            </mat-error>
+            <mat-error class="error" *ngIf="employmentForm.get('description')?.hasError('pattern')">
+                Special Characters are restricted
+            </mat-error>
+        </mat-form-field>
+        <div class="example-full-width colGap">
+            <app-year-picker [yearLabel]="'Starting'" (monthYear)='startingYearMonthChild($event)'></app-year-picker>
+            <app-year-picker [yearLabel]="'Ending'" (monthYear)='endingYearMonthChild($event)'></app-year-picker>
+        </div>
+    </form>
+    <div mat-dialog-actions class="dialogButton">
+        <button mat-raised-button color="" class="buttonYes" (click)="employmentSubmit()">Submit</button>
+        <button mat-raised-button cdkFocusInitial class="buttonNo" (click)="cancel()">Cancel</button>
+    </div>
+</div>
+<div class="employmenyDetail" *ngIf="employmentEditStatus">
+    <h1 class="h1">Employment Details</h1>
+    <form class="example-form" [formGroup]="employmentForm">
+        <mat-form-field class="example-full-width">
+            <mat-label>Role</mat-label>
+            <input placeholder="UI/UX designer" maxlength="70" #role matInput formControlName="role">
+            <mat-hint align="end">{{role.value.length}} / 70</mat-hint>
+            <mat-error class="error" *ngIf="employmentForm.get('role')?.hasError('required')">
+                Role is required
+            </mat-error>
+            <mat-error class="error" *ngIf="employmentForm.get('role')?.hasError('pattern')">
+                Enter the valid role
+            </mat-error>
+            <mat-error class="error" *ngIf="employmentForm.get('role')?.hasError('maxlength')">
+                Enter only 70 Characters
+            </mat-error>
+        </mat-form-field>
+        <mat-form-field class="example-full-width">
+            <mat-label>Category</mat-label>
+            <input placeholder="Senior" matInput maxlength="70" #category formControlName="category">
+            <mat-hint align="end">{{category.value.length}} / 70</mat-hint>
+            <mat-error class="error" *ngIf="employmentForm.get('category')?.hasError('required')">
+                Category is required
+            </mat-error>
+            <mat-error class="error" *ngIf="employmentForm.get('category')?.hasError('pattern')">
+                Enter the valid category
+            </mat-error>
+            <mat-error class="error" *ngIf="employmentForm.get('category')?.hasError('maxlength')">
+                Enter only 70 Characters
+            </mat-error>
+        </mat-form-field>
+        <mat-form-field class="example-full-width">
+            <mat-label>Description</mat-label>
+            <input matInput #desc maxlength="256" placeholder="Ex. Team management is key role in this company."
+                formControlName="description">
+            <mat-hint align="end">{{desc.value.length}} / 256</mat-hint>
+            <mat-error class="error" *ngIf="employmentForm.get('description')?.hasError('required')">
+                Description is required
+            </mat-error>
+            <mat-error class="error" *ngIf="employmentForm.get('description')?.hasError('maxlength')">
+                Enter only 256 Characters
+            </mat-error>
+            <mat-error class="error" *ngIf="employmentForm.get('description')?.hasError('pattern')">
+                Special Characters are restricted
+            </mat-error>
+        </mat-form-field>
+        <div class="example-full-width colGap">
+            <app-year-picker [yearLabel]="'Starting'" (monthYear)='startingYearMonthChild($event)'></app-year-picker>
+            <app-year-picker [yearLabel]="'Ending'" (monthYear)='endingYearMonthChild($event)'></app-year-picker>
+        </div>
+    </form>
+    <div mat-dialog-actions class="dialogButton">
+        <button mat-raised-button color="" class="buttonYes" (click)="employmentEditSubmit()">Submit</button>
+        <button mat-raised-button cdkFocusInitial class="buttonNo" (click)="cancel()">Cancel</button>
+    </div>
+</div>
+<div class="employmenyDetail" *ngIf="projectStatus">
+    <h1 class="h1">Project Details</h1>
+    <form class="example-form" [formGroup]="projectForm">
+        <mat-form-field class="example-full-width">
+            <mat-label>Name</mat-label>
+            <input placeholder="Ex. vestas" maxlength="60" #projectName matInput formControlName="projectName">
+            <mat-hint align="end">{{projectName.value.length}} / 60</mat-hint>
+            <mat-error class="error" *ngIf="projectForm.get('projectName')?.hasError('required')">
+                Name is required
+            </mat-error>
+            <mat-error class="error" *ngIf="projectForm.get('projectName')?.hasError('pattern')">
+                Enter the valid projectName
+            </mat-error>
+            <mat-error class="error" *ngIf="projectForm.get('projectName')?.hasError('maxlength')">
+                Enter only 60 Characters
+            </mat-error>
+        </mat-form-field>
+
+        <div class="example-full-width colGap">
+            <mat-form-field>
+                <mat-label>Stack</mat-label>
+                <mat-select formControlName="stack">
+                    <mat-option (click)="stackValue('react')" value="react">React</mat-option>
+                    <mat-option (click)="stackValue('angular')" value="angular">Angular</mat-option>
+                    <mat-option (click)="stackValue('mern')" value="mern">MERN</mat-option>
+                    <mat-option (click)="stackValue('mean')" value="mean">MEAN</mat-option>
+                    <mat-option (click)="stackValue('node')" value="node js">Node js</mat-option>
+                </mat-select>
+                <mat-error class="error" *ngIf="projectForm.get('stack')?.hasError('required')">
+                    Stack is required
+                </mat-error>
+            </mat-form-field>
+            <mat-form-field>
+                <mat-label>Role</mat-label>
+                <mat-select formControlName="role">
+                    <mat-option *ngIf="frontEndStatus" value="frontend">Frontend</mat-option>
+                    <mat-option *ngIf="backendStatus" value="backend">Backend</mat-option>
+                    <mat-option *ngIf="fullStackStatus" value="both frontend and backend">Full Stack</mat-option>
+                </mat-select>
+                <mat-error class="error" *ngIf="projectForm.get('role')?.hasError('required')">
+                    Role is required
+                </mat-error>
+            </mat-form-field>
+        </div>
+
+        <mat-checkbox class="mx-4" (click)="checkBox()" formControlName="checked">On Going</mat-checkbox>
+
+        <div class="example-full-width colGap">
+            <app-year-picker [yearLabel]="'Starting'" [ngClass]="!endDateStatus? 'DateWidth' : 'null'"
+                (monthYear)='startingYearMonthChild($event)'></app-year-picker>
+            <app-year-picker *ngIf="endDateStatus" [yearLabel]="'Ending'"
+                (monthYear)='endingYearMonthChild($event)'></app-year-picker>
+        </div>
+        <mat-form-field class="example-full-width">
+            <mat-label>Reported To</mat-label>
+            <input placeholder="Ex. mr.Manimaran.k" maxlength="30" #report matInput formControlName="reportedTo">
+            <mat-hint align="end">{{report.value.length}} / 30</mat-hint>
+            <mat-error class="error" *ngIf="projectForm.get('reportedTo')?.hasError('required')">
+                reportedTo is required
+            </mat-error>
+            <mat-error class="error" *ngIf="projectForm.get('reportedTo')?.hasError('pattern')">
+                Enter the valid name
+            </mat-error>
+            <mat-error class="error" *ngIf="projectForm.get('reportedTo')?.hasError('maxlength')">
+                Enter only 30 Characters
+            </mat-error>
+        </mat-form-field>
+
+        <mat-form-field class="example-full-width">
+            <mat-label>Description</mat-label>
+            <input matInput #desc maxlength="512" placeholder="Ex. I'm the lead of this project.."
+                formControlName="projectDescription">
+            <mat-hint align="end">{{desc.value.length}} / 512</mat-hint>
+            <mat-error class="error" *ngIf="projectForm.get('projectDescription')?.hasError('required')">
+                Description is required
+            </mat-error>
+            <mat-error class="error" *ngIf="projectForm.get('projectDescription')?.hasError('maxlength')">
+                Enter only 512 Characters
+            </mat-error>
+            <mat-error class="error" *ngIf="projectForm.get('projectDescription')?.hasError('pattern')">
+                Special Characters are restricted
+            </mat-error>
+        </mat-form-field>
+
+    </form>
+    <div mat-dialog-actions class="dialogButton">
+        <button mat-raised-button color="" class="buttonYes" (click)="projectSubmit()">Submit</button>
+        <button mat-raised-button cdkFocusInitial class="buttonNo" (click)="cancel()">Cancel</button>
+    </div>
+</div>
+
+<div class="employmenyDetail" *ngIf="projectEditStatus">
+    <h1 class="h1">Project Details</h1>
+    <form class="example-form" [formGroup]="projectForm">
+        <mat-form-field class="example-full-width">
+            <mat-label>Name</mat-label>
+            <input placeholder="Ex. vestas" maxlength="60" #projectName matInput formControlName="projectName">
+            <mat-hint align="end">{{projectName.value.length}} / 60</mat-hint>
+            <mat-error class="error" *ngIf="projectForm.get('projectName')?.hasError('required')">
+                Name is required
+            </mat-error>
+            <mat-error class="error" *ngIf="projectForm.get('projectName')?.hasError('pattern')">
+                Enter the valid projectName
+            </mat-error>
+            <mat-error class="error" *ngIf="projectForm.get('projectName')?.hasError('maxlength')">
+                Enter only 60 Characters
+            </mat-error>
+        </mat-form-field>
+
+        <div class="example-full-width colGap">
+            <mat-form-field>
+                <mat-label>Stack</mat-label>
+                <mat-select formControlName="stack">
+                    <mat-option (click)="stackValue('react')" value="react">React</mat-option>
+                    <mat-option (click)="stackValue('angular')" value="angular">Angular</mat-option>
+                    <mat-option (click)="stackValue('mern')" value="mern">MERN</mat-option>
+                    <mat-option (click)="stackValue('mean')" value="mean">MEAN</mat-option>
+                    <mat-option (click)="stackValue('node')" value="node js">Node js</mat-option>
+                </mat-select>
+                <mat-error class="error" *ngIf="projectForm.get('stack')?.hasError('required')">
+                    Stack is required
+                </mat-error>
+            </mat-form-field>
+            <mat-form-field>
+                <mat-label>Role</mat-label>
+                <mat-select formControlName="role">
+                    <mat-option *ngIf="frontEndStatus" value="frontend">Frontend</mat-option>
+                    <mat-option *ngIf="backendStatus" value="backend">Backend</mat-option>
+                    <mat-option *ngIf="fullStackStatus" value="both frontend and backend">Full Stack</mat-option>
+                </mat-select>
+                <mat-error class="error" *ngIf="projectForm.get('role')?.hasError('required')">
+                    Role is required
+                </mat-error>
+            </mat-form-field>
+        </div>
+
+        <mat-checkbox class="mx-4" (click)="checkBox()" formControlName="checked">On Going</mat-checkbox>
+
+        <div class="example-full-width colGap">
+            <app-year-picker [yearLabel]="'Starting'" [ngClass]="!endDateStatus? 'DateWidth' : 'null'"
+                (monthYear)='startingYearMonthChild($event)'></app-year-picker>
+            <app-year-picker *ngIf="endDateStatus" [yearLabel]="'Ending'"
+                (monthYear)='endingYearMonthChild($event)'></app-year-picker>
+        </div>
+        <mat-form-field class="example-full-width">
+            <mat-label>Reported To</mat-label>
+            <input placeholder="Ex. mr.Manimaran.k" maxlength="30" #report matInput formControlName="reportedTo">
+            <mat-hint align="end">{{report.value.length}} / 30</mat-hint>
+            <mat-error class="error" *ngIf="projectForm.get('reportedTo')?.hasError('required')">
+                reportedTo is required
+            </mat-error>
+            <mat-error class="error" *ngIf="projectForm.get('reportedTo')?.hasError('pattern')">
+                Enter the valid name
+            </mat-error>
+            <mat-error class="error" *ngIf="projectForm.get('reportedTo')?.hasError('maxlength')">
+                Enter only 30 Characters
+            </mat-error>
+        </mat-form-field>
+
+        <mat-form-field class="example-full-width">
+            <mat-label>Description</mat-label>
+            <input matInput #desc maxlength="512" placeholder="Ex. I'm the lead of this project.."
+                formControlName="projectDescription">
+            <mat-hint align="end">{{desc.value.length}} / 512</mat-hint>
+            <mat-error class="error" *ngIf="projectForm.get('projectDescription')?.hasError('required')">
+                Description is required
+            </mat-error>
+            <mat-error class="error" *ngIf="projectForm.get('projectDescription')?.hasError('maxlength')">
+                Enter only 512 Characters
+            </mat-error>
+            <mat-error class="error" *ngIf="projectForm.get('projectDescription')?.hasError('pattern')">
+                Special Characters are restricted
+            </mat-error>
+        </mat-form-field>
+
+    </form>
+    <div mat-dialog-actions class="dialogButton">
+        <button mat-raised-button color="" class="buttonYes" (click)="projectEditSubmit()">Submit</button>
+        <button mat-raised-button cdkFocusInitial class="buttonNo" (click)="cancel()">Cancel</button>
+    </div>
+</div>

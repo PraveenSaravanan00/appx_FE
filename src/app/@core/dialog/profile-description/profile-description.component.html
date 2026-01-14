@@ -1,0 +1,15 @@
+<div class="p-5 newWidth">
+    <div class="d-flex justify-content-center">
+        <div class="h1 ">
+            Project Description
+        </div>
+    </div>
+    <div mat-dialog-content class="container d-flex justify-content-center">
+        <div class="pre">
+            {{description |titlecase}}
+        </div>
+    </div>
+    <div mat-dialog-actions class="dialogButton d-flex justify-content-center">
+        <button mat-raised-button color="" class="buttonYes" (click)="yes()">Okay</button>
+    </div>
+</div>

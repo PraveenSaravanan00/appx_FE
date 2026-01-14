@@ -1,0 +1,134 @@
+<div class="quizQuestionContainer" *ngIf="initialValue">
+    <div class="ContentContainer">
+        <div class="title">
+            Add Quiz Question
+        </div>
+        <form [formGroup]="addQuizQuestion">
+            <div style="margin-left: auto;
+            margin-right: auto;">
+                <mat-form-field class="buttonWidth">
+                    <mat-label>Choose the language</mat-label>
+                    <mat-select formControlName="languages">
+                        <mat-option [value]="language" *ngFor="let language of languages">{{language}}</mat-option>
+                    </mat-select>
+                    <mat-error *ngIf="addQuizQuestion.get('languages')?.hasError('required')">Choose the No of
+                        language</mat-error>
+                </mat-form-field>
+            </div>
+            <div>
+                <mat-form-field class="buttonWidth">
+                    <mat-label>Choose the level</mat-label>
+                    <mat-select formControlName="levels">
+                        <mat-option [value]="level" *ngFor="let level of levels">{{level}}</mat-option>
+                    </mat-select>
+                    <mat-error *ngIf="addQuizQuestion.get('levels')?.hasError('required')">Choose the No of
+                        level</mat-error>
+                </mat-form-field>
+            </div>
+            <div class="buttonWidth d-flex gap-4 h5" >Type
+                <div *ngFor="let type of types"  (click)="quizOptions(type)" class="d-flex justify-content-evenly gap-5">
+                    <div class="image d-flex" >
+                        <!-- value="type.withOptions" (click)="quizOptions(type.withOptions)" -->
+                        <div *ngIf="type.name=='withOptions'">
+                            <img src="{{type.imageLink}}"  [ngClass]="firstImageSuccess?'options2':'options'" alt="WithOptions" >
+                        </div>
+                        <div *ngIf="type.name=='withOutOptions'">
+                            <img src="{{type.imageLink}}"  [ngClass]="secondImageSuccess?'options2':'options'" alt="WithOptions" >
+                        </div>
+                        <div class="content">
+                            <div class="text">{{type.description}}</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <mat-error *ngIf="typeError">Choose the type of Question</mat-error>
+            <div>
+                <div>
+                    <button mat-flat-button color="warn" class="buttonWidth my-5" (click)="addQuizQuestions()">submit</button>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
+<div class="quizQuestionContainer" *ngIf="withOptionValue">
+    <div class="ContentContainerwithOption">
+        <div class="title m-3">
+            Add Quiz Question
+        </div>
+        <form [formGroup]="addQuizQuestionWithOptions">
+            <div >
+                <mat-form-field class="buttonWidth">
+                    <mat-label>Enter the question</mat-label>
+                    <textarea matInput formControlName="questions"></textarea>
+                  </mat-form-field>
+            </div>
+            <div >
+                <mat-form-field class="buttonWidth">
+                  <mat-label>Option A</mat-label>
+                  <input matInput formControlName="optionA">
+                </mat-form-field>
+            </div>
+            <div >
+                <mat-form-field class="buttonWidth">
+                  <mat-label>Option B</mat-label>
+                  <input matInput formControlName="optionB">
+                </mat-form-field>
+            </div>
+            <div >
+                <mat-form-field class="buttonWidth">
+                  <mat-label>Option C</mat-label>
+                  <input matInput formControlName="optionC">
+                </mat-form-field>
+            </div>
+            <div >
+                <mat-form-field class="buttonWidth">
+                  <mat-label>Option D</mat-label>
+                  <input matInput formControlName="optionD">
+                </mat-form-field>
+            </div>
+            <div >
+                <mat-form-field class="buttonWidth">
+                  <mat-label>Answer</mat-label>
+                  <input matInput formControlName="answers">
+                </mat-form-field>
+            </div>
+            <div class="d-flex justify-content-end">
+                <div class="d-flex gap-3">
+                    <button mat-flat-button color="primary" (click)="addwithOptions()">Add</button>
+                    <button mat-flat-button color="primary" (click)="withoptions()">Done</button>
+                </div>
+                
+            </div>
+        </form>
+    </div>
+<!-- add Quiz withOptionValue Question -->
+</div>
+<div class="quizQuestionContainer" *ngIf="withoutOptionValue">
+    <div class="ContentContainerwithOption">
+        <div class="title m-3">
+            Add Quiz Question
+        </div>
+        <form [formGroup]="addQuizQuestionWithOutOptions">
+            <div >
+                <mat-form-field class="buttonWidth">
+                    <mat-label>Enter the question</mat-label>
+                    <textarea matInput formControlName="questions"></textarea>
+                  </mat-form-field>
+            </div>
+            <div >
+                <mat-form-field class="buttonWidth">
+                  <mat-label>Answer</mat-label>
+                  <input matInput formControlName="answers">
+                </mat-form-field>
+            </div>
+            <div class="d-flex justify-content-end">
+                <div class="d-flex gap-3">
+                    <button mat-flat-button color="primary" (click)="addwithOutOptions()">Add</button>
+                    <button mat-flat-button color="primary" (click)="withOutOptions()">Done</button>
+                </div>
+                
+            </div>
+        </form>
+    </div>
+    <!-- add Quiz withoutOptionValue Question -->
+    </div>

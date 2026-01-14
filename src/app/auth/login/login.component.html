@@ -1,0 +1,281 @@
+<section class="fullPageContainer vh-100">
+    <div class="container  h-100">
+        <div class="row d-flex justify-content-center align-items-center h-100">
+            <div class="col col-xl-10 ">
+                <div class="card " style="border-radius: 1rem;">
+                    <div class="cards row g-0 ">
+                        <div class="img-container  col-md-6 col-lg-5 col-xl-4   d-none d-md-block">
+                            <img src="../../../assets/images/userLoginImage.jpg" alt="login form"
+                                class="image img-fluid h-100" style="border-radius: 1rem 0 0 1rem;height: auto;" />
+                        </div>
+                        <div class="form-container  col-md-6 col-lg-7 col-xl-8  d-flex align-items-center ">
+                            <div class="contentContainer card-body p-10 p-lg-5    text-black">
+
+                                <!-- initialPage -->
+                                <form [formGroup]="myForm">
+                                    <div class="backIcon" *ngIf="passwordPageShow" (click)="backNav()">
+                                        <mat-icon>arrow_back</mat-icon>
+                                    </div>
+                                    <div class="backIcon" *ngIf="otpStatus" (click)="backNav()">
+                                        <mat-icon>arrow_back</mat-icon>
+                                    </div>
+                                    <div class="img">
+                                        <img src="../../../assets/images/mitrah-soft-logo.png" alt="no img">
+                                    </div>
+                                    <div class="initValue" *ngIf="bothStatus">
+                                        <div class="d-flex flex-column align-items-center">
+                                            <div class="d-flex align-items-center mb-1 pb-1">
+                                                <i class=" fas fa-cubes fa-2x me-3"></i>
+                                                <span class="textColor h1 fw-600 mb-2">Hi, Welcome Back</span>
+                                            </div>
+                                        </div>
+                                        <mat-divider></mat-divider>
+                                        <div class="pt-1 mb-4 topBtn">
+                                            <button
+                                                class="buttonColor btn btn-lg btn-block form-control form-control-lg"
+                                                type="button" (click)="passwordSubmit()">Login With Email</button>
+                                        </div>
+                                        <div>
+                                            <div class="pt-1 mb-4">
+                                                <button
+                                                    class="buttonColor btn btn-lg btn-block form-control form-control-lg"
+                                                    type="button" (click)="logWithOtp()">Login With Otp</button>
+                                            </div>
+                                        </div>
+                                        <mat-divider></mat-divider>
+                                    </div>
+                                </form>
+
+                                <!-- gmail login -->
+                                <form [formGroup]="myForm">
+                                    <div class="initValue" *ngIf="passwordPageShow">
+                                        <div class="d-flex flex-column align-items-center">
+                                            <div class="d-flex align-items-center mb-1 pb-1">
+                                                <i class=" fas fa-cubes fa-2x me-3"></i>
+                                                <span class="textColor h1 fw-600 mb-2">Login with Email</span>
+                                            </div>
+                                            <h4 class="fw-normal mb-1 pb-1" style="letter-spacing: 1px;">Enter your
+                                                credentials to continue</h4>
+                                        </div>
+                                        <mat-divider></mat-divider>
+                                        <div class="form-outline mb-2 d-flex align-items-center gap-3 marginTop">
+                                            <mat-icon class="textColor"> email</mat-icon>
+                                            <input type="email" id="form2Example17"
+                                                class="emailButton form-control form-control-lg "
+                                                placeholder="Email address" formControlName="emailID" #input/>
+                                        </div>
+                                        <div class="validationError ml-4 mb-2"
+                                            *ngIf="myForm.get('email')?.hasError('required') && myForm.get('emailID')?.touched || myForm.get('emailID')?.hasError('pattern')">
+                                            Enter the Email
+                                            Address</div>
+                                        <div class=" form-outline mb-2 d-flex align-items-center gap-3">
+                                            <mat-icon class="textColor">lock</mat-icon>
+                                            <input [type]=" hide ? 'password' : 'text'" id="form2Example27"
+                                                class="emailButton form-control form-control-lg" placeholder="Password"
+                                                formControlName="password">
+                                            <mat-icon class="passwordIcon" (click)="hide = !hide">{{hide ?
+                                                'visibility_off' : 'visibility'}}</mat-icon>
+                                        </div>
+                                        <div class="validationError ml-4 mb-2"
+                                            *ngIf="myForm.get('password')?.hasError('required')&& myForm.get('password')?.touched || myForm.get('password')?.hasError('pattern') ">
+                                            Enter the password
+                                        </div>
+                                        <div class="validationError ml-4 mb-2" *ngIf="">Enter the password</div>
+                                        <div class=" mb-3 mr-0 d-flex justify-content-between align-items-center">
+                                            <div class="checkBoxColor">
+                                                <mat-checkbox type class="textColor checkbox  form-control-lg">Remember
+                                                    Me</mat-checkbox>
+                                            </div>
+                                            <button mat-stroked-button class="fptextColor  form-control-lg"
+                                                (click)="forgetPasswordShow()">Forgot
+                                                Password?</button>
+                                        </div>
+                                        <div class="pt-1 mb-4 marginTop">
+                                            <button
+                                                class="buttonColor btn btn-lg btn-block form-control form-control-lg"
+                                                type="button" (click)="signIn()">Sign In</button>
+                                        </div>
+                                        <mat-divider></mat-divider>
+                                    </div>
+                                </form>
+
+                                <!-- otp -->
+                                <form [formGroup]="otpCollectForm">
+                                    <div class="initValue" *ngIf="otpStatus">
+                                        <div class="d-flex flex-column align-items-center">
+                                            <div class="d-flex align-items-center mb-1 pb-1">
+                                                <i class=" fas fa-cubes fa-2x me-3"></i>
+                                                <span class="textColor h1 fw-600 mb-2">Login with Otp</span>
+                                            </div>
+                                            <h4 class="fw-normal mb-1 pb-1" style="letter-spacing: 1px;">Enter your
+                                                credentials to continue</h4>
+                                        </div>
+                                        <mat-divider></mat-divider>
+                                        <div class="form-outline mb-2 d-flex align-items-center gap-3 marginTop">
+                                            <mat-icon class="textColor"> email</mat-icon>
+                                            <input type="email" id="form2Example17" #input
+                                                class="emailButton form-control form-control-lg "
+                                                placeholder="Email address" formControlName="email" />
+                                        </div>
+                                        <div class="validationError ml-4 mb-2"
+                                            *ngIf="myForm.get('email')?.hasError('required') && myForm.get('email')?.touched || myForm.get('email')?.hasError('pattern')">
+                                            Enter the Email
+                                            Address</div>
+                                        <div class="spinner" *ngIf="spinnerStatus"><mat-spinner
+                                                class="spinner"></mat-spinner></div>
+                                        <div class="sendOtp" *ngIf="!spinnerStatus">
+                                            <a (click)="otpSubmit()" class="">{{otpText}}</a>
+                                        </div>
+                                        <div class="form-outline mb-4  gap-1 ">
+                                            <div class="form-outline mb-4  gap-1">
+                                                <div class="col-12 d-flex">
+                                                    <div class="lockIcon col-3">
+                                                        <mat-icon class="textColor mt-2">lock</mat-icon>
+                                                    </div>
+                                                    <div class="otpContainer d-flex gap-2 col-6">
+                                                        <input [disabled]='otpIsStatus' formControlName="otp"
+                                                            type="text " pattern="/\b[1-9]\b/g" class="otpCells mx-10"
+                                                            maxlength="1"
+                                                            (keyup)="moveToNext($event);otpFullSubmit(item,i)"
+                                                            *ngFor="let item of twoverificationArray;let i = index">
+                                                    </div>
+                                                    <div class="col-3">
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="pt-1 mb-4">
+                                            <button
+                                                class="buttonColor btn btn-lg btn-block form-control form-control-lg"
+                                                type="button" [disabled]='otpIsStatus' (click)="otpfinalSubmit()">Sign
+                                                In</button>
+                                        </div>
+                                        <mat-divider class="marginTop"></mat-divider>
+                                    </div>
+                                </form>
+
+                                <!-- forgot pass -->
+                                <form [formGroup]="forgetPasswordForm">
+                                    <div *ngIf="forgetPassword">
+                                        <div class="d-flex flex-column align-items-center">
+                                            <div class="d-flex align-items-center mb-3 pb-1">
+                                                <i class=" fas fa-cubes fa-2x me-3"></i>
+                                                <span class="textColor h2 fw-400 mb-0">Forget Password?<img
+                                                        src="../../../assets/images/lockSvg.jpg" alt=""
+                                                        class="lock"></span>
+                                            </div>
+                                            <h4 class="subText fw-normal mb-3 pb-3" style="letter-spacing: 0px;">Enter
+                                                your
+                                                email and we'll send you instructions to reset your <span
+                                                    class="">password</span>
+                                            </h4>
+                                        </div>
+                                        <div class="form-outline mb-3 d-flex align-items-center gap-3">
+                                            <mat-icon class="textColor"> email</mat-icon>
+                                            <input type="email" id="form2Example17"
+                                                class="emailButton form-control form-control-lg "
+                                                placeholder="Email address" formControlName="emailToId" />
+                                        </div>
+                                        <div class="validationError ml-4 mb-2"
+                                            *ngIf="forgetPasswordForm.get('emailToId')?.hasError('required') && forgetPasswordForm.get('emailToId')?.touched || forgetPasswordForm.get('emailToId')?.hasError('pattern')">
+                                            Enter the Email
+                                            Address</div>
+                                        <div class="pt-1 mb-3">
+                                            <button
+                                                class="buttonColor btn btn-lg btn-block form-control form-control-lg"
+                                                type="button" (click)="sendResetLinkShow()">Send Reset Link</button>
+                                        </div>
+                                        <div class="pt-1 mb-3">
+                                            <button mat-stroked-button class="forgettextColor  form-control-lg"
+                                                (click)="backNav()">
+                                                <mat-icon class="keyboardArrow">keyboard_arrow_left</mat-icon>Go
+                                                Back</button>
+                                        </div>
+                                    </div>
+                                </form>
+
+                                <form [formGroup]="otpCollectForm">
+                                    <div *ngIf="twoStepVerification">
+                                        <div class="d-flex flex-column align-items-center">
+                                            <div class="d-flex align-items-center mb-3 pb-1">
+                                                <i class=" fas fa-cubes fa-2x me-3"></i>
+                                                <span class="textColor h2 fw-400 mb-0">Two Step Verification</span>
+                                            </div>
+                                            <h4 class="subText fw-normal mb-3 pb-3" style="letter-spacing: 0px;">
+                                                We send a verification code to your mobile.Enter the code from the
+                                                mobile in the field given below.
+                                            </h4>
+                                        </div>
+                                        <div class="form-outline mb-4  gap-1">
+                                            <div class="form-outline mb-4  gap-1">
+                                                <div class="otpContainer d-flex justify-content-center gap-2">
+                                                    <input type="text " pattern="/\b[1-9]\b/g" class="otpCells mx-10"
+                                                        formControlName="otp" maxlength="1"
+                                                        (keyup)="moveToNext($event);otpFullSubmit(item,i)"
+                                                        *ngFor="let item of twoverificationArray;let i = index">
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="pt-1 mb-4">
+                                            <button
+                                                class="buttonColor btn btn-lg btn-block form-control form-control-lg"
+                                                type="button" (click)="verifyMyAccount()">Verify My Account</button>
+                                        </div>
+                                        <div class="spinner" *ngIf="spinnerStatus"><mat-spinner
+                                                class="spinner"></mat-spinner></div>
+                                        <div class="pt-1 mb-4 gap-1 d-flex justify-content-center">
+                                            Didn't get the code? <a (click)="resendForgotOtp()"
+                                                class="resendButton">Resend</a>
+                                        </div>
+                                    </div>
+                                </form>
+
+                                <form [formGroup]="passwordChangeForm">
+                                    <div *ngIf="resetPassword">
+                                        <div class="d-flex flex-column align-items-center">
+                                            <div class="d-flex align-items-center mb-2 pb-1">
+                                                <i class=" fas fa-cubes fa-2x me-3"></i>
+                                                <span class="textColor h2 fw-400 mb-0">Reset Password?<img
+                                                        src="../../../assets/images/lockSvg.jpg" alt=""
+                                                        class="lock"></span>
+                                            </div>
+                                            <h4 class="subText fw-normal mb-2 pb-1" style="letter-spacing: 0px;">
+                                                Your new password must be different from previously used passwords
+                                            </h4>
+                                        </div>
+                                        <div class="form-outline mb-3 d-flex align-items-center gap-1">
+                                            <mat-icon class="textColor">lock</mat-icon>
+                                            <input type="password" id="form2Example17"
+                                                class="emailButton form-control form-control-lg "
+                                                placeholder="New Password" formControlName="newPassword" />
+                                        </div>
+                                        <div class=" form-outline mb-4 d-flex align-items-center gap-1">
+                                            <mat-icon class="textColor">lock</mat-icon>
+                                            <input [type]="resethide ? 'password' : 'text'" id="form2Example27"
+                                                class="emailButton form-control form-control-lg"
+                                                placeholder="Confirm Password" formControlName="newConfirmPassword">
+                                            <mat-icon class="passwordIcon" (click)=" resethide = ! resethide">{{
+                                                resethide ?
+                                                'visibility_off' : 'visibility'}}</mat-icon>
+                                        </div>
+                                        <div class="pt-1 mb-2">
+                                            <button
+                                                class="buttonColor btn btn-lg btn-block form-control form-control-lg"
+                                                type="button" (click)="setNewPassword()">Set New Password</button>
+                                        </div>
+                                        <div class="pt-1 mb-2">
+                                            <button (click)="backNav()" mat-stroked-button
+                                                class="backLogin  form-control-lg">
+                                                <mat-icon class="keyboardArrow">keyboard_arrow_left</mat-icon>Back to
+                                                Login</button>
+                                        </div>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

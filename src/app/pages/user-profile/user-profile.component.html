@@ -1,0 +1,394 @@
+<mat-tab-group mat-stretch-tabs="false" mat-align-tabs="start" class="mt-3 mx-3 ">
+    <mat-tab> <ng-template mat-tab-label class="">
+            <mat-icon class="example-tab-icon mx-1 ">language</mat-icon><span
+                class="" matTooltip="Click to profile">Profile</span></ng-template>
+        <div class="profileMain d-flex">
+            <div class="profileLeft">
+                <mat-card class="example-card leftCard">
+                    <div class=" justify-content-between borderBootom ">
+                        <div class="d-flex align-items-center profilePhoto">
+                            <div class="imageBase">
+                                <div class=" d-flex align-items-end">
+                                    <div class="form-group d-flex align-items-end imageSet">
+                                        <div class="imageDiv ">
+                                            <img class="profilePicture" accept="image/*"
+                                                [src]="profilePictureUrl ?  profilePictureUrl : 'https://www.w3schools.com/howto/img_avatar.png'">
+                                        </div>
+                                    </div>
+                                    <div class="alignRight" matTooltip="Click to upload">
+                                        <form [formGroup]="profilePictureForm">
+                                            <label for="exampleFormControlFile1"><mat-icon
+                                                    class="cameraIcon pointer Themecolor">camera_enhance</mat-icon></label>
+                                            <input type="file" class="form-control-file" style="display: none"
+                                                formControlName="profilePictureUrl" id="exampleFormControlFile1" fill
+                                                (change)="handleFileChange($event)"  #fileInput>
+                                        </form>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="d-flex name textTheme">
+                            {{ (personalDetails.length !== 0) ? (personalDetails[0].fullName | uppercase) : '-' }}
+                        </div>
+                    </div>
+                    <div class="borderBootom emailBox textTheme">
+                        <div class="labelText"><mat-icon class="Themecolor"> email</mat-icon>
+                            <div class="mx-3">Email</div>
+                        </div>
+                        <div class="textTheme"> {{ (personalDetails.length !== 0) ? (personalDetails[0].email ) : '-' }}
+                        </div>
+                    </div>
+                    <div class="borderBootom emailBox textTheme">
+                        <div class="labelText"><mat-icon class="Themecolor"> phone_android</mat-icon>
+                            <div class="mx-3">Phone</div>
+                        </div>
+                        <div class="textTheme">{{ (personalDetails.length !== 0) ? (personalDetails[0].phone ) : '-' }}
+                        </div>
+                    </div>
+                    <div class="borderBootom emailBox textTheme">
+                        <div class="labelText"><mat-icon class="Themecolor"> location_on</mat-icon>
+                            <div class="mx-3">Branch</div>
+                        </div>
+                        <div class="textTheme"> {{ (personalDetails.length !== 0) ? (personalDetails[0].branch|
+                            titlecase ) : '-' }}</div>
+                    </div>
+                    <div class=" emailBox">
+                        <div class="labelText textTheme"><mat-icon class="Themecolor"> event</mat-icon>
+                            <div class="mx-3">Date of Joining</div>
+                        </div>
+                        <div class="textTheme">{{ (personalDetails.length !== 0) ? (personalDetails[0].doj ) : '-' }}
+                        </div>
+                    </div>
+                </mat-card>
+            </div>
+            <div>
+                <div class="profileRight">
+                    <mat-card class="example-card rightCard ">
+                        <div class="personalText  borderBootom">
+                            <div class="personalDetailsText Themecolor">
+                                About
+                            </div>
+                            <div (click)="FileEdit('about',about) " class="d-flex justify-content-center px-3" matTooltip="Click to edit">
+                                <mat-icon class="Themecolor pointer">edit</mat-icon>
+                            </div>
+                        </div>
+                        <div class="personalContainer textTheme">
+                            {{about.description|titlecase}}
+                        </div>
+                    </mat-card>
+                    <mat-card class="example-card rightCard ">
+                        <div class="personalText borderBootom">
+                            <div class="personalDetailsText Themecolor">
+                                Personal
+                            </div>
+                            <div (click)="addProfileData('personal',personalDetails[0].id)"
+                                class="d-flex justify-content-center px-3" matTooltip="Click to edit">
+                                <mat-icon class="Themecolor pointer">edit</mat-icon>
+                            </div>
+                        </div>
+                        <div class="personalContainer">
+                            <div class="d-flex fullNameDiv">
+                                <div class="fullNameText textTheme">
+                                    Name
+                                </div>
+                                <div class="textTheme">
+                                    :
+                                </div>
+                                <div class="fullNameData textTheme">
+                                    {{ (personalDetails.length !== 0) ? (personalDetails[0].fullName|titlecase ) : '-'
+                                    }}
+                                </div>
+                            </div>
+                            <div class="d-flex fullNameDiv">
+                                <div class="fullNameText textTheme">
+                                    Father Name
+                                </div>
+                                <div class="textTheme">
+                                    :
+                                </div>
+                                <div class="fullNameData textTheme">
+                                    {{ (personalDetails.length !== 0) ? (personalDetails[0].fatherName|titlecase ) : '-'
+                                    }}
+                                </div>
+                            </div>
+                            <div class="d-flex fullNameDiv">
+                                <div class="fullNameText textTheme">
+                                    Address
+                                </div>
+                                <div class="textTheme">
+                                    :
+                                </div>
+                                <div class="fullNameData textTheme">
+                                    {{ (personalDetails.length !== 0) ? (personalDetails[0].address|titlecase ) : '-' }}
+                                    - {{ (personalDetails.length !== 0) ? (personalDetails[0].zipCode ) : '-' }}
+                                </div>
+                            </div>
+                            <div class="d-flex fullNameDiv">
+                                <div class="fullNameText textTheme">
+                                    Date Of Birth
+                                </div>
+                                <div class="textTheme">
+                                    :
+                                </div>
+                                <div class="fullNameData textTheme">
+                                    {{ (personalDetails.length !== 0) ? (personalDetails[0].dob | date: 'dd/MM/yyyy' ) :
+                                    '-' }}
+                                </div>
+                            </div>
+                        </div>
+                    </mat-card>
+                    <mat-card class="example-card rightCard">
+                        <div class="personalText borderBootom">
+                            <div class="personalDetailsText Themecolor textTheme">
+                                Project
+                            </div>
+                            <div (click)="addData('project')" class="d-flex justify-content-center px-3" matTooltip="Click to add">
+                                <mat-icon class="Themecolor pointer">add</mat-icon>
+                            </div>
+                        </div>
+                        <div *ngFor="let data of projectData">
+                            <div class="d-flex justify-content-between educationMain">
+                                <div class="educationLeft">
+                                    <div class="textTheme">
+                                        <b>{{data.startYear}} - {{data.endYear}}</b>
+                                    </div>
+                                    <div class="textTheme">
+                                        {{data.stack|titlecase}}
+                                    </div>
+                                    <div class="textTheme">
+                                        Reported To: {{data.reportedto |titlecase}}
+                                    </div>
+                                </div>
+                                <div class="educationCenter textTheme">
+                                    <div class="textTheme"><b>
+                                            {{data.projectName|titlecase}}</b>
+                                    </div>
+                                    <div class="textTheme">
+                                        {{data.role|titlecase}}
+                                    </div>
+                                </div>
+                                <div class="educationRight">
+                                    <!-- <mat-icon> attach_file</mat-icon> -->
+                                    <!-- <mat-icon>attachment</mat-icon> -->
+
+                                    <mat-icon matTooltip="Click to attachment" class=" mx-3 infoColor pointer iconSize textTheme"
+                                    (click)="openTimesheet(data)">attach_file</mat-icon>
+
+                                    <mat-icon matTooltip="Click to description" class="infoColor pointer iconSize textTheme"
+                                        (click)="info(data.projectDescription)">info</mat-icon>
+                                    <mat-icon (click)="FileEdit('projectEdit',data)" matTooltip="Click to edit"
+                                        class="Themecolor pointer mx-2">edit</mat-icon>
+                                    <mat-icon (click)="delete('ProjectDetails',data.id)" matTooltip="Click to delete"
+                                        class="deleteColor pointer">delete</mat-icon>
+                                </div>
+                            </div>
+                        </div>
+                    </mat-card>
+                    <mat-card class="example-card rightCard">
+                        <div class="personalText borderBootom">
+                            <div class="personalDetailsText Themecolor">
+                                Education
+                            </div>
+                            <div (click)="addData('education')" class="d-flex justify-content-center px-3" matTooltip="Click to add">
+                                <mat-icon class="Themecolor pointer">add</mat-icon>
+                            </div>
+                        </div>
+                        <div *ngFor="let data of educationData">
+                            <div class="d-flex justify-content-between educationMain">
+                                <div class="educationLeft">
+                                    <div class="textTheme"><b>
+                                            {{data.startYear}}-{{data.endYear}}</b>
+                                    </div>
+                                    <div class="textTheme">
+                                        {{data.degree|titlecase}}
+                                    </div>
+                                </div>
+                                <div class="educationCenter">
+                                    <div class="textTheme"><b>
+                                            {{data.degree|titlecase}} in {{data.major|titlecase}}</b>
+                                    </div>
+                                    <div class="textTheme">
+                                        {{data.institute|titlecase}}
+                                    </div>
+                                </div>
+                                <div class="educationRight">
+                                    <mat-icon (click)="FileEdit('educationEdit',data)" matTooltip="Click to edit"
+                                        class="Themecolor pointer mx-2">edit</mat-icon>
+                                    <mat-icon (click)="delete('EducationalDetails',data.id)" matTooltip="Click to delete"
+                                        class="deleteColor pointer">delete</mat-icon>
+                                </div>
+                            </div>
+                        </div>
+                    </mat-card>
+                    <mat-card class="example-card rightCard">
+                        <div class="personalText borderBootom">
+                            <div class="personalDetailsText Themecolor">
+                                Employment
+                            </div>
+                            <div (click)="addData('employment')" class="d-flex justify-content-center px-3" matTooltip="Click to add">
+                                <mat-icon class="Themecolor pointer">add</mat-icon>
+                            </div>
+                        </div>
+                        <div *ngFor="let datas of employmentData">
+                            <div class="d-flex justify-content-between educationMain">
+                                <div class="educationLeft">
+                                    <div class="textTheme"><b>
+                                            {{datas.startYear}}-{{datas.endYear}}</b>
+                                    </div>
+                                    <div class="textTheme">
+                                        {{datas.category|titlecase}}
+                                    </div>
+                                </div>
+                                <div class="educationCenter">
+                                    <div class="textTheme"><b>
+                                            {{datas.category|titlecase}} in {{datas.role|titlecase}}</b>
+                                    </div>
+                                    <div class="textTheme">
+                                        {{datas.description|titlecase}}
+                                    </div>
+                                </div>
+                                <div class="educationRight">
+                                    <mat-icon (click)="FileEdit('employmentEdit',datas)" matTooltip="Click to edit"
+                                        class="Themecolor pointer mx-2">edit</mat-icon>
+                                    <mat-icon (click)="delete('EmploymentDetails',datas.id)" matTooltip="Click to delete"
+                                        class="deleteColor pointer">delete</mat-icon>
+                                </div>
+                            </div>
+                        </div>
+                    </mat-card>
+                    <mat-card class="example-card card">
+                        <div class="personalText borderBootom">
+                            <div class="personalDetailsText Themecolor">
+                                Skills
+                            </div>
+                            <div class="d-flex justify-content-center px-3" (click)="addedSkill()" matTooltip="Click to add">
+                                <mat-icon class="Themecolor pointer">add</mat-icon>
+                            </div>
+                        </div>
+                        <div class="example-full-width">
+                            <div *ngFor="let ski of skills">
+                                <mat-card class="skillCard mx-1">
+                                    <mat-card-header>
+                                        <mat-card-title class="skillFont">{{ski.skill}}</mat-card-title>
+                                    </mat-card-header>
+                                </mat-card>
+                            </div>
+
+                        </div>
+                    </mat-card>
+                </div>
+            </div>
+        </div>
+    </mat-tab>
+    <mat-tab> <ng-template mat-tab-label>
+            <mat-icon class="example-tab-icon mx-1">lock</mat-icon>
+            <span class="labelText" matTooltip="Click to change password">Change
+                Password</span>
+        </ng-template>
+
+        <div class="d-flex justify-content-center">
+            <div class="cofirmPasswordDiv marginTop">
+                <div class="d-flex flex-column align-items-center">
+                    <div class="d-flex align-items-center mb-2 pb-1">
+                        <i class=" fas fa-cubes fa-2x me-3"></i>
+                        <span class="textColor h2 fw-400 mb-0">Change Password?</span>
+                    </div>
+                    <h4 class="subText fw-normal mb-2 pb-1" style="letter-spacing: 0px;">
+                        Your new password must be different from previously used passwords
+                    </h4>
+                </div>
+                <div class="form-outline mb-3 d-flex align-items-center gap-1">
+                    <!-- <mat-icon class="textColor">lock</mat-icon> -->
+                    <input type="password" id="form2Example17" class="emailButton form-control form-control-lg "
+                        placeholder="Old Password" [(ngModel)]="oldPassword" />
+                </div>
+                <div class="form-outline mb-3 d-flex align-items-center gap-1">
+                    <!-- <mat-icon class="textColor">lock</mat-icon> -->
+                    <input type="password" id="form2Example18" class="emailButton form-control form-control-lg "
+                        placeholder="New Password" [(ngModel)]="newPassword" />
+                </div>
+                <div class=" form-outline mb-4 d-flex align-items-center gap-1">
+                    <!-- <mat-icon class="textColor">lock</mat-icon> -->
+                    <input [type]="resethide ? 'password' : 'text'" id="form2Example27"
+                        class="emailButton form-control form-control-lg" placeholder="Confirm Password"
+                        [(ngModel)]="confirmPassword" />
+                    <mat-icon class="passwordIcon" (click)=" resethide = ! resethide">{{
+                        resethide ?
+                        'visibility_off' : 'visibility'}}</mat-icon>
+                </div>
+                <div class="pt-1 mb-2 d-flex justify-content-center">
+                    <button class=" btnSize buttonColor btn btn-lg btn-block form-control form-control-lg" type="button"
+                        (click)="setNewPassword()">Set New Password</button>
+                </div>
+                <!-- <div class="pt-1 mb-2" (click)="backtoLoginProfile(0)" >
+                    <button class="btn btn-primary" matTooltip="Click to back">
+                        Back to Profile</button>
+                </div> -->
+                <!-- <div class="pt-1 mb-2" (click)="backtoLoginProfile(0)">
+                    <button mat-stroked-button class="backLogin  form-control-lg">
+                        <mat-icon class="keyboardArrow">keyboard_arrow_left</mat-icon>Back to
+                        Profile</button>
+                </div> -->
+            </div>
+        </div>
+    </mat-tab>
+
+    <mat-tab> <ng-template mat-tab-label>
+            <mat-icon class="example-tab-icon mx-1">settings</mat-icon><span
+                class="labelText" matTooltip="Click to settings">Settings</span></ng-template>
+
+        <div class="d-flex justify-content-center">
+            <div class="cofirmPasswordDiv marginTop">
+                <div class="d-flex flex-column align-items-center">
+                    <!-- <div class="d-flex align-items-center mb-2 pb-1">
+                        <i class=" fas fa-cubes fa-2x me-3"></i>
+                        <span class="textColor h2 fw-400 mb-0">Settings</span>
+                    </div> -->
+                    <!-- <h4 class="subText fw-normal mb-2 pb-1" style="letter-spacing: 0px;">
+                                Your new password must be different from previously used passwords
+                            </h4> -->
+                </div>
+                <div class="form-outline mb-3 d-flex align-items-center gap-1">
+                    <div class="mt-3">
+                        <h1 class="themeHead">Change theme: </h1>
+
+                    </div>
+                    <div class="d-flex" matTooltip="Click to change theme">
+                        <mat-slide-toggle class="mx-3" [(ngModel)]="toggleValue"
+                            (ngModelChange)="onToggleChange($event)"> <mat-icon *ngIf="!toggleValue"
+                                class="mt-2 Themecolor">wb_sunny</mat-icon> <mat-icon *ngIf="toggleValue"
+                                class="mt-2 Themecolor">dark_mode</mat-icon></mat-slide-toggle>
+
+
+
+
+                    </div>
+                </div>
+
+                <!-- <div class="form-outline mb-3 d-flex align-items-center gap-1">
+                            <mat-icon class="textColor">lock</mat-icon>
+                            <input type="password" id="form2Example17" class="emailButton form-control form-control-lg "
+                                placeholder="New Password" [(ngModel)]="newPassword" />
+                        </div> -->
+                <!-- <div class=" form-outline mb-4 d-flex align-items-center gap-1">
+                            <mat-icon class="textColor">lock</mat-icon>
+                            <input [type]="resethide ? 'password' : 'text'" id="form2Example27"
+                                class="emailButton form-control form-control-lg" placeholder="Confirm Password"
+                                [(ngModel)]="confirmPassword" />
+                            <mat-icon class="passwordIcon" (click)=" resethide = ! resethide">{{
+                                resethide ?
+                                'visibility_off' : 'visibility'}}</mat-icon>
+                        </div> -->
+                <div class="pt-1 mb-2 d-flex justify-content-end">
+                    <button class="btn btn-success" type="button" (click)="colorApply()">Apply</button>
+                </div>
+                <!-- <div class="pt-1 mb-2" (click)="backtoLoginProfile(0)" >
+                    <button class="btn btn-primary" matTooltip="Click to back">
+                        Back to Profile</button>
+                </div> -->
+            </div>
+        </div>
+    </mat-tab>
+
+
+</mat-tab-group>

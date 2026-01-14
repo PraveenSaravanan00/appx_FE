@@ -1,0 +1,23 @@
+<!-- <input type="file" (change)="fileChangeEvent($event)" /> -->
+
+
+
+<!-- <img [src]="croppedImage" /> -->
+
+
+<div class="outline">
+  <div class="container">
+    <div class="padding">
+      <div class="imageCrop" mat-dialog-content>
+        <image-cropper [imageChangedEvent]="imageChangedEvent" [maintainAspectRatio]="true" [aspectRatio]="1 / 1"
+          format="png" (imageCropped)="imageCropped($event)" (imageLoaded)="imageLoaded($event)"
+          (cropperReady)="cropperReady()" (loadImageFailed)="loadImageFailed()"></image-cropper>
+
+      </div>
+      <div mat-dialog-actions class="dialogButton">
+        <button mat-raised-button color="" class="buttonYes" (click)="yes()">Apply</button>
+        <button mat-raised-button cdkFocusInitial class="buttonNo" (click)="no()">Cancel</button>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,71 @@
+<!-- 
+<div class="head">
+    <h1 class="holidayHead">Holiday List - 2024</h1>
+</div>
+
+<input type="button" value="Download PDF" class="btn btn-success" (click)="SavePDF()">
+
+
+<div class="px-5 pt-3 outerWidth" id="content" #content>
+    <div class="tableSize">
+ <mat-table [dataSource]="dataSource" class="mat-elevation-z8">
+    <ng-container matColumnDef="id">
+      <mat-header-cell *matHeaderCellDef> <b>  #</b> </mat-header-cell>
+      <mat-cell *matCellDef="let element; let i = index"> {{i+1}} </mat-cell>
+    </ng-container>
+  
+    <ng-container matColumnDef="holiday">
+      <mat-header-cell *matHeaderCellDef> <b>Holidays</b>  </mat-header-cell>
+      <mat-cell *matCellDef="let element"> {{element.holiday}} </mat-cell>
+    </ng-container>
+  
+    <ng-container matColumnDef="date">
+      <mat-header-cell *matHeaderCellDef> <b>Date</b>  </mat-header-cell>
+      <mat-cell *matCellDef="let element"> {{element.date}} </mat-cell>
+    </ng-container>
+  
+
+  
+    <mat-header-row *matHeaderRowDef="displayedColumns"></mat-header-row>
+    <mat-row *matRowDef="let row; columns: displayedColumns;"></mat-row>
+  </mat-table>
+    </div>
+   
+</div> -->
+
+<div class="head">
+  <h1 class="holidayHead">Holiday List - 2024</h1>
+</div>
+<div class="d-flex buttonDownload">
+  <button class="btn btn-success" (click)="SavePDF()"
+    matTooltip="Download a file"><mat-icon>arrow_downward</mat-icon></button>
+
+</div>
+<!-- <input type="button" value="Download PDF" class="btn btn-success" (click)="SavePDF()"> -->
+
+<div class="px-5 pt-3 outerWidth" id="content" #content>
+  <div class="tableSize">
+    <mat-table [dataSource]="dataSource" class="mat-elevation-z8">
+      <!-- Position Column -->
+      <ng-container matColumnDef="id">
+        <mat-header-cell *matHeaderCellDef> <b>#</b> </mat-header-cell>
+        <mat-cell *matCellDef="let element; let i = index"> {{i + 1}} </mat-cell>
+      </ng-container>
+
+      <!-- Name Column -->
+      <ng-container matColumnDef="holiday">
+        <mat-header-cell *matHeaderCellDef> <b>Holidays</b> </mat-header-cell>
+        <mat-cell *matCellDef="let element"> {{element.holiday}} </mat-cell>
+      </ng-container>
+
+      <!-- Date Column -->
+      <ng-container matColumnDef="date">
+        <mat-header-cell *matHeaderCellDef> <b>Date</b> </mat-header-cell>
+        <mat-cell *matCellDef="let element"> {{element.date}} </mat-cell>
+      </ng-container>
+
+      <mat-header-row *matHeaderRowDef="displayedColumns"></mat-header-row>
+      <mat-row *matRowDef="let row; columns: displayedColumns;"></mat-row>
+    </mat-table>
+  </div>
+</div>

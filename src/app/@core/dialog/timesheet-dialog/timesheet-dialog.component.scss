@@ -1,0 +1,184 @@
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f4f4f9;
+    margin: 0;
+    padding: 0;
+}
+.newWidth1 {
+    // max-width: 800px;
+    margin: 0 auto;
+    background-color: #fff;
+    padding: 1rem;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    overflow: hidden; /* Ensure contents are contained within the element */
+}
+.mdc-dialog .mdc-dialog__content{
+    // margin-left: 4% !important;
+}
+.mat-mdc-dialog-content{
+    // margin-left: 4% !important;
+    max-height: 370px !important;
+}
+
+.iconBeh{
+    font-size: 30px;
+    color: black;
+}
+
+.newWidth {
+    height: 600px;
+    width: 700px;
+    margin: 0 auto;
+    background-color: #fff;
+    padding: 1rem;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    overflow: hidden; /* Ensure contents are contained within the element */
+    
+}
+
+/* Header */
+.h1 {
+    font-size: 2rem;
+    color: #333;
+    text-align: center;
+    margin-bottom: 1rem;
+}
+
+/* Form styles */
+input[type="file"],
+input[type="number"],
+select {
+    display: block;
+    width: 100%;
+    padding: 0.5rem;
+    margin-bottom: 1rem;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    font-size: 1rem;
+}
+
+.h1 {
+    text-align: center;
+    font-weight: bold;
+    padding-top: 20px;
+    color: #1c89ac;
+    font-size: xx-large;
+}
+
+button {
+    display: block;
+    width: 85%;
+    padding: 0.75rem;
+    border: none;
+    border-radius: 5px;
+    background-color: #007bff;
+    color: #fff;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+button:hover {
+    background-color: #0056b3;
+}
+
+/* File list */
+.file-list {
+    margin-left: 2.3%;
+    scrollbar-width: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    justify-content: start;
+    padding-top: 10px;
+    // flex-direction: column;
+    overflow: scroll; /* Prevents overflow */
+}
+
+.mdc-dialog .mdc-dialog__content ,.mat-mdc-dialog-content {
+    padding: 20px 24px 0px 24px !important;
+}
+
+
+
+.file-card {
+    cursor: pointer;
+    background-color: #f1f1f1;
+    padding: 1rem;
+    border-radius: 10px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    text-align: center;
+    width: 85px;
+    height: 71px;
+    // min-width:200px ;
+    // min-height: 150px;
+    // width: calc(17% - 1rem); /* Adjust width to account for gap */
+    transition: transform 0.3s ease, background-color 0.3s ease;
+    box-sizing: border-box; /* Ensures padding is included in width calculation */
+}
+
+.file-card:hover {
+    transform: translateY(-5px);
+    background-color: #e2e2e2;
+}
+
+.fileName {
+    font-size: 11px;
+    margin-bottom: 1rem;
+    color: black;
+    overflow-wrap: break-word; /* Prevents text overflow */
+}
+
+.file-card button {
+    width: auto;
+    background-color: #28a745;
+    font-size: 0.875rem;
+    padding: 0.5rem 1rem;
+}
+
+.file-card button:hover {
+    background-color: #218838;
+}
+
+/* Dialog button */
+.dialogButton {
+    // margin-top: 2rem;
+}
+
+.buttonYes {
+    background-color: #28a745;
+    font-size: 1rem;
+    // padding: 0.75rem 1.5rem;
+    border: none;
+    border-radius: 5px;
+    color: #fff;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+    width: 20%;
+    height: 100%;
+}
+
+.buttonYes:hover {
+    background-color: #218838;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .file-card {
+        width: calc(50% - 1rem);
+    }
+}
+
+@media (max-width: 480px) {
+    .file-card {
+        width: calc(100% - 1rem);
+    }
+}
+
+input::-webkit-outer-spin-button,
+input::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}

@@ -1,0 +1,108 @@
+<div class="sidebar" [ngClass]="{ 'expanded': isExpanded }">
+    <div class="header d-flex">
+        <div *ngIf="isExpanded">
+            <img class="logo pointer" src="../assets/images/mitrah-soft-logo.png" alt="" matTooltip="Click to close"
+                (click)="isExpanded = !isExpanded;sideBarClose()">
+        </div>
+        <div *ngIf="!isExpanded" class="toggle menuHeader" (click)="handleSidebarToggle();sideBar()">
+            <mat-icon class="menuButton pointer" matTooltip="Click to menu">menu</mat-icon>
+        </div>
+    </div>
+    <div class="contentHead">
+        <div class="content">
+            <mat-nav-list>
+                <mat-list role="list" class=" mx-1 ">
+                    <div class="link">
+                        <div class="content"  [ngClass]="homeColorStatus&&isExpanded? 'shadowProperty':null"
+                            routerLink="home" (click)="homeColor()">
+                            <div class="icon">
+                                <mat-icon class="iconSize"
+                                    [ngClass]="homeColorStatus ? 'iconBehaviour':'beforeIconBehaviour'"> home
+                                </mat-icon>
+                            </div>
+                            <div class="title tabClr">Home</div>
+                        </div>
+                    </div>
+                    <!-- matTooltip="Click to home" [matTooltipPositionAtOrigin]="enabled.value" -->
+                    <div class="link">
+                        <div class="content"   [ngClass]="eventColorStatus&&isExpanded? 'shadowProperty':null"
+                            routerLink="event" (click)="eventColor()">
+                            <div class="icon">
+                                <mat-icon class="iconSize"
+                                    [ngClass]="eventColorStatus ? 'iconBehaviour':'beforeIconBehaviour'">event</mat-icon>
+                            </div>
+                            <div class="title tabClr">Event</div>
+                        </div>
+                    </div>
+                    <div class="link">
+                        <div class="content"    [ngClass]="profileColorStatus&&isExpanded? 'shadowProperty':null"
+                            routerLink="profile" (click)="accountColor()">
+                            <div class="icon">
+                                <mat-icon class="iconSize"
+                                    [ngClass]="profileColorStatus ? 'iconBehaviour':'beforeIconBehaviour'">account_box</mat-icon>
+                            </div>
+                            <div class="title tabClr">Profile</div>
+                        </div>
+                    </div>
+                    <div class="link">
+                        <div class="content"   [ngClass]="QuizColorStatus&&isExpanded? 'shadowProperty':null"
+                            routerLink="quiz" (click)="quizColor()">
+                            <div class="icon">
+                                <mat-icon class="iconSize"
+                                    [ngClass]="QuizColorStatus ? 'iconBehaviour':'beforeIconBehaviour'">games</mat-icon>
+                            </div>
+                            <div class="title tabClr">Quiz</div>
+                        </div>
+                    </div>
+                    <div class="link">
+                        <div class="content"    [ngClass]="holidayColorStatus&&isExpanded? 'shadowProperty':null"
+                            routerLink="holiday" (click)="holidayColor()">
+                            <div class="icon">
+                                <mat-icon class="iconSize"
+                                    [ngClass]="holidayColorStatus ? 'iconBehaviour':'beforeIconBehaviour'">list</mat-icon>
+                            </div>
+                            <div class="title tabClr">Holiday List</div>
+                        </div>
+                    </div>
+
+                    <div class="link">
+                        <div class="content"    [ngClass]="softwareColorStatus&&isExpanded? 'shadowProperty':null"
+                            routerLink="software" (click)="softwareColor()">
+                            <div class="icon">
+                                <mat-icon class="iconSize"
+                                    [ngClass]="softwareColorStatus ? 'iconBehaviour':'beforeIconBehaviour'">code</mat-icon>
+                            </div>
+                            <div class="title tabClr">Software Policies</div>
+                        </div>
+                    </div>
+                    
+                </mat-list>
+            </mat-nav-list>
+        </div>
+    </div>
+    <div class="footer"></div>
+</div>
+<div class="content " [ngClass]="{ 'sidebarExpanded': isExpanded }">
+    <div class="example-sidenav-content">
+        <mat-toolbar class="mainHeadBar row"  [ngClass]="shadowStatus    ? 'box_shadow':'dark_box_shadow'">
+            <span *ngIf="navBarDivStatus" class="example-spacer"></span>
+            <span class="col-0"></span>
+            <span *ngIf="navBarStatus" class="col-1 mx-5"><img [@slideInOut] class="logo1"
+                    src="../assets/images/mitrah-soft-logo.png" alt=""></span>
+            <div class="col-7"></div>
+            <div class="col-1 headerLogos">
+                <button mat-icon-button class="example-icon " aria-label="Example icon-button with share icon"
+                    type="button">
+                    <mat-icon class="accountLogo d-flex">notifications_active</mat-icon>
+                </button>
+                <button mat-icon-button class="example-icon" aria-label="Example icon-button with heart icon"
+                    (click)="deletedDate()" matTooltip="Click to logout">
+                    <mat-icon class="accountLogo d-flex">logout</mat-icon>
+                </button>
+            </div>
+        </mat-toolbar>
+        <div [ngClass]="isExpanded ? 'routerContentAfter':'routerContentBefore'" class="contentDiv">
+            <router-outlet></router-outlet>
+        </div>
+    </div>
+</div>
